@@ -31,23 +31,22 @@ func _physics_process(delta: float) -> void:
 		while found_collision:
 			i += 1
 
-			print(i, checking)
-
 			found_collision = false
 			for block in get_tree().get_nodes_in_group("blocks"):
 
 				var shape = block.get_parent()
 				
-				if block.loc in checking and !(shape in already_hit):
-					print("colliding with ", block.get_path())
+				if block.get_loc() in checking and !(shape in already_hit):
 					for sibling in shape.get_children():
-						sibling.loc += move
-						next_checking.push_back(sibling.loc)
+						sibling.set_loc(sibling.get_loc() + move)
+						next_checking.push_back(sibling.get_loc())
 					found_collision = true
 					already_hit.push_back(shape)
-					print(checking)
 
 			checking = next_checking
 		
 
 	loc += move
+
+func get_loc():
+	return loc
