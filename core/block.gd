@@ -11,7 +11,7 @@ class_name Block
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	global_position = lerp(global_position, 64.0 * get_loc(), 0.5)
+	global_position = global_position.move_toward(64.0 * get_loc(), 16.0)
 
 func get_loc():
 	return get_parent().loc + loc

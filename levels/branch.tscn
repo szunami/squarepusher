@@ -31,7 +31,7 @@ gradient = SubResource("Gradient_epypp")
 [node name="Background" parent="." unique_id=736308602 instance=ExtResource("1_jiwca")]
 
 [node name="Outline" type="Node2D" parent="." unique_id=671304345 groups=["shapes"]]
-position = Vector2(192, -1e-45)
+position = Vector2(192, 0)
 script = ExtResource("2_epypp")
 loc = Vector2i(3, 0)
 
@@ -162,7 +162,7 @@ script = ExtResource("2_0e48y")
 loc = Vector2i(-5, 2)
 
 [node name="Block10" type="Sprite2D" parent="Outline" unique_id=859846548 groups=["blocks"]]
-position = Vector2(-320, 3e-45)
+position = Vector2(-320, 0)
 texture = SubResource("GradientTexture2D_epypp")
 script = ExtResource("2_0e48y")
 loc = Vector2i(-5, 0)
@@ -294,7 +294,7 @@ script = ExtResource("2_0e48y")
 loc = Vector2i(5, 2)
 
 [node name="Block45" type="Sprite2D" parent="Outline" unique_id=73748870 groups=["blocks"]]
-position = Vector2(320, 3e-45)
+position = Vector2(320, 0)
 texture = SubResource("GradientTexture2D_epypp")
 script = ExtResource("2_0e48y")
 loc = Vector2i(5, 0)
@@ -336,7 +336,7 @@ script = ExtResource("2_0e48y")
 loc = Vector2i(1, -2)
 
 [node name="Outline3" type="Node2D" parent="." unique_id=801151034 groups=["shapes"]]
-position = Vector2(192, -1e-45)
+position = Vector2(192, 0)
 script = ExtResource("2_epypp")
 loc = Vector2i(3, 0)
 block_texture = SubResource("GradientTexture2D_jiwca")
@@ -348,12 +348,11 @@ script = ExtResource("2_0e48y")
 loc = Vector2i(3, -1)
 
 [node name="Outline2" type="Node2D" parent="." unique_id=262598356 groups=["shapes"]]
-position = Vector2(192, -1e-45)
+position = Vector2(192, 0)
 script = ExtResource("2_epypp")
 loc = Vector2i(3, 0)
 
 [node name="Block" type="Sprite2D" parent="Outline2" unique_id=425874487 groups=["blocks"]]
-position = Vector2(0, 3e-45)
 texture = SubResource("GradientTexture2D_0hol4")
 script = ExtResource("2_0e48y")
 

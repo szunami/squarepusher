@@ -26,10 +26,6 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta: float) -> void:
-	global_position = lerp(global_position, 64.0 * get_loc(), 0.5)
-
 func get_loc():
 	return loc
 

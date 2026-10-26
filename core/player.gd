@@ -8,7 +8,7 @@ var locs = []
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	global_position = lerp(global_position, 64.0 * loc, 0.5)
+	global_position = global_position.move_toward(64.0 * get_loc(), 16.0)
 
 	if Engine.is_editor_hint(): 
 		return
@@ -72,10 +72,7 @@ func get_loc():
 func set_loc(new_loc: Vector2i):
 	locs.push_back(loc)
 	loc = new_loc
-	print(locs)
 
 func undo():
 	if len(locs) > 0:
-		var tmp = loc
 		loc = locs.pop_back()
-		print(tmp, " is now ", loc)
