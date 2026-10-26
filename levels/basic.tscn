@@ -1,0 +1,273 @@
+[gd_scene format=3 uid="uid://y7h5uajcfomg"]
+
+[ext_resource type="PackedScene" uid="uid://bi1kyhn3on8cx" path="res://core/background.tscn" id="1_jiwca"]
+[ext_resource type="Script" uid="uid://ciu3elfjo5fls" path="res://core/block.gd" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://b7hqcwn2iu148" path="res://core/shape.gd" id="2_epypp"]
+[ext_resource type="PackedScene" uid="uid://318vi4v6e4m" path="res://core/player.tscn" id="3_epypp"]
+
+[sub_resource type="Gradient" id="Gradient_0hol4"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_epypp"]
+gradient = SubResource("Gradient_0hol4")
+
+[sub_resource type="Gradient" id="Gradient_jiwca"]
+offsets = PackedFloat32Array(0.7191235)
+colors = PackedColorArray(0, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jiwca"]
+gradient = SubResource("Gradient_jiwca")
+
+[node name="Node2D" type="Node2D" unique_id=1822943266]
+
+[node name="Background" parent="." unique_id=736308602 instance=ExtResource("1_jiwca")]
+
+[node name="Outline" type="Node2D" parent="." unique_id=671304345 groups=["shapes"]]
+position = Vector2(192, 0)
+script = ExtResource("2_epypp")
+loc = Vector2i(3, 0)
+metadata/_edit_lock_ = true
+
+[node name="Block4" type="Sprite2D" parent="Outline" unique_id=2114958548 groups=["blocks"]]
+position = Vector2(-64, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-1, 5)
+
+[node name="Block5" type="Sprite2D" parent="Outline" unique_id=1426392058 groups=["blocks"]]
+position = Vector2(-128, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-2, 5)
+
+[node name="Block6" type="Sprite2D" parent="Outline" unique_id=380648607 groups=["blocks"]]
+position = Vector2(-192, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-3, 5)
+
+[node name="Block7" type="Sprite2D" parent="Outline" unique_id=138788120 groups=["blocks"]]
+position = Vector2(-256, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-4, 5)
+
+[node name="Block26" type="Sprite2D" parent="Outline" unique_id=1045605968 groups=["blocks"]]
+position = Vector2(192, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(3, 5)
+
+[node name="Block27" type="Sprite2D" parent="Outline" unique_id=582584407 groups=["blocks"]]
+position = Vector2(128, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(2, 5)
+
+[node name="Block28" type="Sprite2D" parent="Outline" unique_id=1670137126 groups=["blocks"]]
+position = Vector2(64, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(1, 5)
+
+[node name="Block29" type="Sprite2D" parent="Outline" unique_id=1343189083 groups=["blocks"]]
+position = Vector2(0, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(0, 5)
+
+[node name="Block8" type="Sprite2D" parent="Outline" unique_id=1444013260 groups=["blocks"]]
+position = Vector2(-320, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, 5)
+
+[node name="Block22" type="Sprite2D" parent="Outline" unique_id=674349846 groups=["blocks"]]
+position = Vector2(-320, 192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, 3)
+
+[node name="Block38" type="Sprite2D" parent="Outline" unique_id=2035321603 groups=["blocks"]]
+position = Vector2(-320, 256)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, 4)
+
+[node name="Block9" type="Sprite2D" parent="Outline" unique_id=1844571637 groups=["blocks"]]
+position = Vector2(-320, 64)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, 1)
+
+[node name="Block34" type="Sprite2D" parent="Outline" unique_id=782749585 groups=["blocks"]]
+position = Vector2(-320, 128)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, 2)
+
+[node name="Block10" type="Sprite2D" parent="Outline" unique_id=859846548 groups=["blocks"]]
+position = Vector2(-320, 0)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, 0)
+
+[node name="Block11" type="Sprite2D" parent="Outline" unique_id=1809366836 groups=["blocks"]]
+position = Vector2(-320, -64)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, -1)
+
+[node name="Block12" type="Sprite2D" parent="Outline" unique_id=790702717 groups=["blocks"]]
+position = Vector2(-320, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, -3)
+
+[node name="Block19" type="Sprite2D" parent="Outline" unique_id=1524564284 groups=["blocks"]]
+position = Vector2(-320, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, -3)
+
+[node name="Block13" type="Sprite2D" parent="Outline" unique_id=560059666 groups=["blocks"]]
+position = Vector2(-256, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-4, -3)
+
+[node name="Block14" type="Sprite2D" parent="Outline" unique_id=836086521 groups=["blocks"]]
+position = Vector2(-192, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-3, -3)
+
+[node name="Block15" type="Sprite2D" parent="Outline" unique_id=1369268081 groups=["blocks"]]
+position = Vector2(-128, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-2, -3)
+
+[node name="Block16" type="Sprite2D" parent="Outline" unique_id=1363607835 groups=["blocks"]]
+position = Vector2(-64, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-1, -3)
+
+[node name="Block23" type="Sprite2D" parent="Outline" unique_id=992502559 groups=["blocks"]]
+position = Vector2(0, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(0, -3)
+
+[node name="Block24" type="Sprite2D" parent="Outline" unique_id=1006154485 groups=["blocks"]]
+position = Vector2(64, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(1, -3)
+
+[node name="Block25" type="Sprite2D" parent="Outline" unique_id=917484864 groups=["blocks"]]
+position = Vector2(128, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(2, -3)
+
+[node name="Block17" type="Sprite2D" parent="Outline" unique_id=155001096 groups=["blocks"]]
+position = Vector2(192, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(3, -3)
+
+[node name="Block50" type="Sprite2D" parent="Outline" unique_id=347233876 groups=["blocks"]]
+position = Vector2(256, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(4, 5)
+
+[node name="Block51" type="Sprite2D" parent="Outline" unique_id=1919386860 groups=["blocks"]]
+position = Vector2(256, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(4, -3)
+
+[node name="Block39" type="Sprite2D" parent="Outline" unique_id=1997897828 groups=["blocks"]]
+position = Vector2(-320, -128)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(-5, -2)
+
+[node name="Block18" type="Sprite2D" parent="Outline" unique_id=1417321905 groups=["blocks"]]
+position = Vector2(320, 320)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, 5)
+
+[node name="Block30" type="Sprite2D" parent="Outline" unique_id=12120128 groups=["blocks"]]
+position = Vector2(320, 192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, 3)
+
+[node name="Block42" type="Sprite2D" parent="Outline" unique_id=946975223 groups=["blocks"]]
+position = Vector2(320, 256)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, 4)
+
+[node name="Block43" type="Sprite2D" parent="Outline" unique_id=206366099 groups=["blocks"]]
+position = Vector2(320, 64)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, 1)
+
+[node name="Block44" type="Sprite2D" parent="Outline" unique_id=446108513 groups=["blocks"]]
+position = Vector2(320, 128)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, 2)
+
+[node name="Block45" type="Sprite2D" parent="Outline" unique_id=73748870 groups=["blocks"]]
+position = Vector2(320, 0)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, 0)
+
+[node name="Block46" type="Sprite2D" parent="Outline" unique_id=52387350 groups=["blocks"]]
+position = Vector2(320, -64)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, -1)
+
+[node name="Block47" type="Sprite2D" parent="Outline" unique_id=2046398546 groups=["blocks"]]
+position = Vector2(320, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, -3)
+
+[node name="Block48" type="Sprite2D" parent="Outline" unique_id=415773795 groups=["blocks"]]
+position = Vector2(320, -192)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, -3)
+
+[node name="Block49" type="Sprite2D" parent="Outline" unique_id=1010739729 groups=["blocks"]]
+position = Vector2(320, -128)
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("2_0e48y")
+loc = Vector2i(5, -2)
+
+[node name="Player" parent="." unique_id=729242909 instance=ExtResource("3_epypp")]
+
+[node name="Outline3" type="Node2D" parent="." unique_id=801151034 groups=["shapes"]]
+position = Vector2(192, 0)
+script = ExtResource("2_epypp")
+loc = Vector2i(3, 0)
+block_texture = SubResource("GradientTexture2D_jiwca")
+metadata/_edit_lock_ = true
+
+[node name="Block2" type="Sprite2D" parent="Outline3" unique_id=1940948929 groups=["blocks"]]
+position = Vector2(192, -64)
+texture = SubResource("GradientTexture2D_jiwca")
+script = ExtResource("2_0e48y")
+loc = Vector2i(3, -1)
