@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b7fly8xdvx8i8"]
+
+[ext_resource type="Script" uid="uid://dah5xh8fgd5ym" path="res://levels/lava.gd" id="1_xyr5n"]
+
+[sub_resource type="Gradient" id="Gradient_76b48"]
+offsets = PackedFloat32Array(0.013207547)
+colors = PackedColorArray(1, 0.59607846, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_luin3"]
+gradient = SubResource("Gradient_76b48")
+
+[node name="Lava" type="Sprite2D" unique_id=1357862845 groups=["lava"]]
+texture = SubResource("GradientTexture2D_luin3")
+script = ExtResource("1_xyr5n")
+loc = Vector2i(-1, -1)

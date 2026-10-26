@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://318vi4v6e4m"]
+
+[ext_resource type="Script" uid="uid://kbvyq47qybw2" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="Gradient" id="Gradient_y32ns"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rq0cl"]
+gradient = SubResource("Gradient_y32ns")
+fill_to = Vector2(1, 1)
+
+[node name="Player" type="Sprite2D" unique_id=729242909]
+texture = SubResource("GradientTexture2D_rq0cl")
+script = ExtResource("1_4flbx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=572848994]
+zoom = Vector2(0.5, 0.5)

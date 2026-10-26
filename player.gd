@@ -1,4 +1,4 @@
-@tool
+# @tool
 
 extends Node2D
 
@@ -7,6 +7,9 @@ extends Node2D
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	global_position = lerp(global_position, 64.0 * loc, 0.5)
+
+	if Engine.is_editor_hint(): 
+		return
 
 	var move = Vector2i.ZERO
 
@@ -26,10 +29,8 @@ func _physics_process(delta: float) -> void:
 		var checking = [loc + move]
 		var next_checking = []
 		var already_hit = []
-		var i = 0
 
 		while found_collision:
-			i += 1
 
 			found_collision = false
 			for block in get_tree().get_nodes_in_group("blocks"):
@@ -37,8 +38,8 @@ func _physics_process(delta: float) -> void:
 				var shape = block.get_parent()
 				
 				if block.get_loc() in checking and !(shape in already_hit):
+					shape.loc += move
 					for sibling in shape.get_children():
-						sibling.set_loc(sibling.get_loc() + move)
 						next_checking.push_back(sibling.get_loc())
 					found_collision = true
 					already_hit.push_back(shape)
@@ -47,6 +48,10 @@ func _physics_process(delta: float) -> void:
 		
 
 	loc += move
+
+	for lava in get_tree().get_nodes_in_group("lava"):
+		if lava.get_loc() == loc:
+			get_tree().reload_current_scene()
 
 func get_loc():
 	return loc
