@@ -30,7 +30,7 @@ gradient = SubResource("Gradient_epypp")
 
 [node name="Background" parent="." unique_id=736308602 instance=ExtResource("1_jiwca")]
 
-[node name="Outline" type="Node2D" parent="." unique_id=671304345]
+[node name="Outline" type="Node2D" parent="." unique_id=671304345 groups=["shapes"]]
 position = Vector2(192, -1e-45)
 script = ExtResource("2_epypp")
 loc = Vector2i(3, 0)
@@ -335,7 +335,7 @@ texture = SubResource("GradientTexture2D_epypp")
 script = ExtResource("2_0e48y")
 loc = Vector2i(1, -2)
 
-[node name="Outline3" type="Node2D" parent="." unique_id=801151034]
+[node name="Outline3" type="Node2D" parent="." unique_id=801151034 groups=["shapes"]]
 position = Vector2(192, -1e-45)
 script = ExtResource("2_epypp")
 loc = Vector2i(3, 0)
@@ -347,7 +347,7 @@ texture = SubResource("GradientTexture2D_jiwca")
 script = ExtResource("2_0e48y")
 loc = Vector2i(3, -1)
 
-[node name="Outline2" type="Node2D" parent="." unique_id=262598356]
+[node name="Outline2" type="Node2D" parent="." unique_id=262598356 groups=["shapes"]]
 position = Vector2(192, -1e-45)
 script = ExtResource("2_epypp")
 loc = Vector2i(3, 0)

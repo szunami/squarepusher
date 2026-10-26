@@ -4,6 +4,8 @@ extends Node2D
 
 @export var loc = Vector2i.ZERO
 
+var locs = []
+
 @export var block_texture: Texture:
 	set(value):
 		block_texture = value
@@ -30,3 +32,11 @@ func _physics_process(delta: float) -> void:
 
 func get_loc():
 	return loc
+
+func set_loc(new_loc: Vector2i):
+	locs.push_back(loc)
+	loc = new_loc
+
+func undo():
+	if len(locs) > 0:
+		loc = locs.pop_back()

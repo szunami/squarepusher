@@ -4,6 +4,8 @@ extends Node2D
 
 @export var loc = Vector2i.ZERO
 
+var locs = []
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	global_position = lerp(global_position, 64.0 * loc, 0.5)
@@ -12,6 +14,17 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var move = Vector2i.ZERO
+
+	if Input.is_action_just_pressed("reset"):
+		get_tree().reload_current_scene()
+		return
+
+	if Input.is_action_just_pressed("undo"):
+		undo()
+		for shape in get_tree().get_nodes_in_group("shapes"):
+			shape.undo()
+
+		pass
 
 	if Input.is_action_just_pressed("up"):
 		move += Vector2i.UP
@@ -38,16 +51,16 @@ func _physics_process(delta: float) -> void:
 				var shape = block.get_parent()
 				
 				if block.get_loc() in checking and !(shape in already_hit):
-					shape.loc += move
+					shape.set_loc(shape.get_loc() + move)
 					for sibling in shape.get_children():
-						next_checking.push_back(sibling.get_loc())
+						if sibling is Block:
+							next_checking.push_back(sibling.get_loc())
 					found_collision = true
 					already_hit.push_back(shape)
 
 			checking = next_checking
 		
-
-	loc += move
+		set_loc(loc + move)
 
 	for lava in get_tree().get_nodes_in_group("lava"):
 		if lava.get_loc() == loc:
@@ -55,3 +68,14 @@ func _physics_process(delta: float) -> void:
 
 func get_loc():
 	return loc
+
+func set_loc(new_loc: Vector2i):
+	locs.push_back(loc)
+	loc = new_loc
+	print(locs)
+
+func undo():
+	if len(locs) > 0:
+		var tmp = loc
+		loc = locs.pop_back()
+		print(tmp, " is now ", loc)

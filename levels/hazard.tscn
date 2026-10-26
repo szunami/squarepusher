@@ -33,7 +33,7 @@ gradient = SubResource("Gradient_3qtfg")
 
 [node name="Background" parent="." unique_id=736308602 instance=ExtResource("1_luin3")]
 
-[node name="Outline" type="Node2D" parent="." unique_id=671304345]
+[node name="Outline" type="Node2D" parent="." unique_id=671304345 groups=["shapes"]]
 position = Vector2(192, -1e-45)
 script = ExtResource("1_3qtfg")
 loc = Vector2i(3, 0)
@@ -246,7 +246,7 @@ texture = SubResource("GradientTexture2D_luin3")
 script = ExtResource("4_6ws7a")
 loc = Vector2i(-5, 1)
 
-[node name="Outline2" type="Node2D" parent="." unique_id=21916901]
+[node name="Outline2" type="Node2D" parent="." unique_id=21916901 groups=["shapes"]]
 position = Vector2(192, -1e-45)
 script = ExtResource("1_3qtfg")
 loc = Vector2i(3, 0)
@@ -264,7 +264,7 @@ texture = SubResource("GradientTexture2D_6ws7a")
 script = ExtResource("2_myn8t")
 loc = Vector2i(-3, 2)
 
-[node name="Outline3" type="Node2D" parent="." unique_id=1998840495]
+[node name="Outline3" type="Node2D" parent="." unique_id=1998840495 groups=["shapes"]]
 position = Vector2(192, -1e-45)
 script = ExtResource("1_3qtfg")
 loc = Vector2i(3, 0)
