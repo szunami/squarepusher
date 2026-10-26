@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bi1kyhn3on8cx"]
 
-[ext_resource type="Texture2D" uid="uid://nt2kg83t1yxc" path="res://bg.svg" id="1_10joj"]
-[ext_resource type="Script" uid="uid://ttfpd738if3a" path="res://background.gd" id="2_i7suw"]
+[ext_resource type="Texture2D" uid="uid://nt2kg83t1yxc" path="res://core/bg.svg" id="1_10joj"]
+[ext_resource type="Script" uid="uid://ttfpd738if3a" path="res://core/background.gd" id="2_i7suw"]
 
 [node name="Background" type="Sprite2D" unique_id=736308602]
 texture_repeat = 2

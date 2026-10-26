@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7fly8xdvx8i8"]
 
-[ext_resource type="Script" uid="uid://dah5xh8fgd5ym" path="res://levels/lava.gd" id="1_xyr5n"]
+[ext_resource type="Script" uid="uid://dah5xh8fgd5ym" path="res://core/lava.gd" id="1_xyr5n"]
 
 [sub_resource type="Gradient" id="Gradient_76b48"]
 offsets = PackedFloat32Array(0.013207547)
