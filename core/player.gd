@@ -47,17 +47,26 @@ func _physics_process(delta: float) -> void:
 
 			found_collision = false
 			for block in get_tree().get_nodes_in_group("blocks"):
-
 				var shape = block.get_parent()
-				
 				if block.get_loc() in checking and !(shape in already_hit):
 					shape.set_loc(shape.get_loc() + move)
 					for sibling in shape.get_children():
-						if sibling is Block:
+						if sibling is Block or (sibling is AirLock and sibling.locked):
 							next_checking.push_back(sibling.get_loc())
 					found_collision = true
 					already_hit.push_back(shape)
 
+			for airlock in get_tree().get_nodes_in_group("airlocks"):
+				if !airlock.locked:
+					continue
+				var shape = airlock.get_parent()
+				if airlock.get_loc() in checking and !(shape in already_hit):
+					shape.set_loc(shape.get_loc() + move)
+					for sibling in shape.get_children():
+						if sibling is Block or (sibling is AirLock and sibling.locked):
+							next_checking.push_back(sibling.get_loc())
+					found_collision = true
+					already_hit.push_back(shape)
 			checking = next_checking
 		
 		set_loc(loc + move)
