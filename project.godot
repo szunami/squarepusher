@@ -26,6 +26,7 @@ blocks=""
 lava=""
 shapes=""
 airlocks=""
+goals=""
 
 [input]
 

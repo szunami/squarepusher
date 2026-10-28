@@ -75,6 +75,21 @@ func _physics_process(delta: float) -> void:
 		if lava.get_loc() == loc:
 			get_tree().reload_current_scene()
 
+	var all_done = true
+	for goal in get_tree().get_nodes_in_group("goals"):
+
+		var any_in_place = false
+
+		for block in get_tree().get_nodes_in_group("blocks"):
+			if block.get_loc() == goal.get_loc() and block.get_parent().id == goal.id:
+				any_in_place = true
+
+		if !any_in_place:
+			all_done = false
+	
+	if all_done:
+		print("done")
+
 func get_loc():
 	return loc
 

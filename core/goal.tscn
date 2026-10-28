@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dpqul67we5lfb"]
+
+[ext_resource type="Script" uid="uid://cajrlm6fii1bg" path="res://core/goal.gd" id="1_8htaj"]
+
+[sub_resource type="Gradient" id="Gradient_0hol4"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_epypp"]
+gradient = SubResource("Gradient_0hol4")
+
+[node name="Goal" type="Sprite2D" unique_id=42239854 groups=["goals"]]
+texture = SubResource("GradientTexture2D_epypp")
+script = ExtResource("1_8htaj")

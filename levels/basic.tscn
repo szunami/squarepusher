@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ciu3elfjo5fls" path="res://core/block.gd" id="2_0e48y"]
 [ext_resource type="Script" uid="uid://b7hqcwn2iu148" path="res://core/shape.gd" id="2_epypp"]
 [ext_resource type="PackedScene" uid="uid://318vi4v6e4m" path="res://core/player.tscn" id="3_epypp"]
+[ext_resource type="PackedScene" uid="uid://dpqul67we5lfb" path="res://core/goal.tscn" id="5_1ij17"]
 
 [sub_resource type="Gradient" id="Gradient_0hol4"]
 offsets = PackedFloat32Array(0)
@@ -11,6 +12,13 @@ colors = PackedColorArray(0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_epypp"]
 gradient = SubResource("Gradient_0hol4")
+
+[sub_resource type="Gradient" id="Gradient_pdviw"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6ygv5"]
+gradient = SubResource("Gradient_pdviw")
 
 [sub_resource type="Gradient" id="Gradient_jiwca"]
 offsets = PackedFloat32Array(0.7191235)
@@ -251,18 +259,21 @@ texture = SubResource("GradientTexture2D_epypp")
 script = ExtResource("2_0e48y")
 loc = Vector2i(5, -3)
 
+[node name="Goal" parent="Outline" unique_id=42239854 instance=ExtResource("5_1ij17")]
+texture = SubResource("GradientTexture2D_6ygv5")
+id = 10
+
 [node name="Block49" type="Sprite2D" parent="Outline" unique_id=1010739729 groups=["blocks"]]
 position = Vector2(320, -128)
 texture = SubResource("GradientTexture2D_epypp")
 script = ExtResource("2_0e48y")
 loc = Vector2i(5, -2)
 
-[node name="Player" parent="." unique_id=729242909 instance=ExtResource("3_epypp")]
-
 [node name="Outline3" type="Node2D" parent="." unique_id=801151034 groups=["shapes"]]
 position = Vector2(192, 0)
 script = ExtResource("2_epypp")
 loc = Vector2i(3, 0)
+id = 10
 block_texture = SubResource("GradientTexture2D_jiwca")
 metadata/_edit_lock_ = true
 
@@ -271,3 +282,5 @@ position = Vector2(192, -64)
 texture = SubResource("GradientTexture2D_jiwca")
 script = ExtResource("2_0e48y")
 loc = Vector2i(3, -1)
+
+[node name="Player" parent="." unique_id=729242909 instance=ExtResource("3_epypp")]

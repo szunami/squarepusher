@@ -4,6 +4,8 @@ extends Node2D
 
 @export var loc = Vector2i.ZERO
 
+@export var id = -1
+
 var locs = []
 
 @export var block_texture: Texture:
