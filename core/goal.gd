@@ -1,6 +1,6 @@
 @tool
 
-extends Node2D
+extends Sprite2D
 class_name Goal
 
 @export var move_by_amount = Vector2i.ZERO:
@@ -9,11 +9,12 @@ class_name Goal
 
 @export var loc = Vector2i.ZERO
 
-@export var id = -1
+@export var id = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	global_position = global_position.move_toward(64.0 * get_loc(), 16.0)
+	texture.gradient.set_color(0, Events.colors[id])
 
 func get_loc():
 	return get_parent().loc + loc

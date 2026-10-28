@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c4obpi3mw8m1s"]
+
+[ext_resource type="Script" uid="uid://327ms7dbh2v0" path="res://events/events.gd" id="1_eym0b"]
+
+[node name="Events" type="Node2D" unique_id=1516401602]
+script = ExtResource("1_eym0b")
+colors = Array[Color]([Color(0, 0, 0, 1), Color(1, 0, 0, 1), Color(0, 1, 0, 1), Color(0, 0, 1, 1), Color(1, 1, 0, 1), Color(0, 1, 1, 1), Color(1, 0, 1, 1), Color(1, 1, 1, 1)])

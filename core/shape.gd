@@ -4,7 +4,12 @@ extends Node2D
 
 @export var loc = Vector2i.ZERO
 
-@export var id = -1
+@export var id = 0:
+	set(value):
+		id = value
+		for child in get_children():
+			if child is Block:
+				child.texture.gradient.set_color(0, Events.colors[id])
 
 var locs = []
 
