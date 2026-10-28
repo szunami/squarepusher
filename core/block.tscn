@@ -12,4 +12,3 @@ gradient = SubResource("Gradient_0hol4")
 [node name="Block" type="Sprite2D" unique_id=478109380 groups=["blocks"]]
 texture = SubResource("GradientTexture2D_epypp")
 script = ExtResource("1_gejep")
-loc = Vector2i(-1, 3)

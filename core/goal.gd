@@ -14,7 +14,11 @@ class_name Goal
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	global_position = global_position.move_toward(64.0 * get_loc(), 16.0)
-	texture.gradient.set_color(0, Events.colors[id])
+
+	var color = Events.colors[id]
+	color.a = 0.5
+
+	texture.gradient.set_color(0, color)
 
 func get_loc():
 	return get_parent().loc + loc

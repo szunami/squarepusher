@@ -1,6 +1,7 @@
 @tool
 
 extends Node2D
+class_name Shape
 
 @export var loc = Vector2i.ZERO
 

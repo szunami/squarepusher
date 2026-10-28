@@ -14,7 +14,10 @@ func _physics_process(delta: float) -> void:
 	global_position = global_position.move_toward(64.0 * get_loc(), 16.0)
 
 func get_loc():
-	return get_parent().loc + loc
+	if get_parent() != null and (get_parent() is Shape):
+		return get_parent().loc + loc
+	else:
+		return loc
 
 func set_loc(new_loc: Vector2i):
 	loc = new_loc
