@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c1onsyrhndhee"]
+
+[ext_resource type="Script" uid="uid://dm3eqinc38x41" path="res://3d/goal.gd" id="1_lsnd3"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e033y"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4qbw5"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+
+[node name="Goal" type="MeshInstance3D" unique_id=1695223330 groups=["goals"]]
+mesh = SubResource("PlaneMesh_e033y")
+surface_material_override/0 = SubResource("StandardMaterial3D_4qbw5")
+script = ExtResource("1_lsnd3")
