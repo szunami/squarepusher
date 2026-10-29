@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://di6dnjik0wb7u"]
+
+[ext_resource type="PackedScene" uid="uid://wots5u1f7w43" path="res://models/doors.blend" id="1_5uvpb"]
+
+[node name="doors" unique_id=1784105869 instance=ExtResource("1_5uvpb")]
+
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1866301734) index="0" unique_id=950850883]
+bones/0/scale = Vector3(1, 0.19999999, 1)

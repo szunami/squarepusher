@@ -18,7 +18,10 @@ func _physics_process(delta: float) -> void:
 	get_surface_override_material(0).albedo_color = Events.colors[id]
 
 func get_loc():
-	return get_parent().loc + loc
+	if get_parent() != null and (get_parent() is ShapeThreeD):
+		return get_parent().loc + loc
+	else:
+		return loc
 
 func set_loc(new_loc: Vector2i):
 	loc = new_loc

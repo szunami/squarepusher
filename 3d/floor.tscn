@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://byyw427d155q4"]
 
 [ext_resource type="Script" uid="uid://b6evqs2vrlw5d" path="res://3d/floor.gd" id="1_87qjn"]
+[ext_resource type="Texture2D" uid="uid://bj61uvseu48ck" path="res://3d/textures/50-free-textures-4+normalmaps/199_norm.JPG" id="1_vors3"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_e033y"]
 size = Vector2(1, 1)
@@ -8,6 +9,9 @@ size = Vector2(1, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4qbw5"]
 resource_local_to_scene = true
 albedo_color = Color(0, 1, 0, 1)
+normal_enabled = true
+normal_scale = 8.0
+normal_texture = ExtResource("1_vors3")
 
 [node name="Floor" type="MeshInstance3D" unique_id=1695223330]
 mesh = SubResource("PlaneMesh_e033y")
