@@ -4,18 +4,18 @@
 [ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/player.gd" id="3_08rft"]
 [ext_resource type="PackedScene" uid="uid://byyw427d155q4" path="res://3d/floor.tscn" id="4_58ob6"]
 [ext_resource type="PackedScene" uid="uid://dj5p54qvby05g" path="res://3d/block.tscn" id="4_iysmm"]
+[ext_resource type="Texture2D" uid="uid://cglx1jt1essud" path="res://events/bitmap.png" id="5_iysmm"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_m3dcp"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iysmm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_e033y"]
-sky_material = SubResource("ProceduralSkyMaterial_m3dcp")
+[sub_resource type="Sky" id="Sky_58ob6"]
+sky_material = SubResource("ProceduralSkyMaterial_iysmm")
 
-[sub_resource type="Environment" id="Environment_vis0v"]
+[sub_resource type="Environment" id="Environment_i00xn"]
 background_mode = 2
-sky = SubResource("Sky_e033y")
-glow_enabled = true
+sky = SubResource("Sky_58ob6")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4qbw5"]
 resource_local_to_scene = true
@@ -319,10 +319,21 @@ albedo_color = Color(0, 1, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1abct"]
 
+[sub_resource type="PlaneMesh" id="PlaneMesh_rq0cl"]
+size = Vector2(64, 64)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1abct"]
+shading_mode = 0
+albedo_texture = ExtResource("5_iysmm")
+
 [node name="Node3D" type="Node3D" unique_id=1919396831]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1667811980]
-environment = SubResource("Environment_vis0v")
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1331164766]
+environment = SubResource("Environment_i00xn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=412130218]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
 
 [node name="Shape3" type="Node3D" parent="." unique_id=1754729606 groups=["shapes"]]
 script = ExtResource("1_vis0v")
@@ -714,4 +725,9 @@ mesh = SubResource("BoxMesh_1abct")
 script = ExtResource("3_08rft")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=825394770]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1168166578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32, 0)
+mesh = SubResource("PlaneMesh_rq0cl")
+surface_material_override/0 = SubResource("StandardMaterial3D_1abct")
