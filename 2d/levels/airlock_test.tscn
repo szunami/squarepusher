@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://n4fas4huijf0"]
 
-[ext_resource type="PackedScene" uid="uid://bi1kyhn3on8cx" path="res://core/background.tscn" id="1_b80oj"]
-[ext_resource type="Script" uid="uid://b7hqcwn2iu148" path="res://core/shape.gd" id="2_c27fk"]
-[ext_resource type="Script" uid="uid://ciu3elfjo5fls" path="res://core/block.gd" id="3_pdviw"]
-[ext_resource type="PackedScene" uid="uid://318vi4v6e4m" path="res://core/player.tscn" id="4_5exef"]
-[ext_resource type="PackedScene" uid="uid://cupgepauscrqu" path="res://core/airlock.tscn" id="4_c27fk"]
-[ext_resource type="PackedScene" uid="uid://dpqul67we5lfb" path="res://core/goal.tscn" id="5_pdviw"]
+[ext_resource type="PackedScene" uid="uid://bi1kyhn3on8cx" path="res://2d/core/background.tscn" id="1_b80oj"]
+[ext_resource type="Script" uid="uid://b7hqcwn2iu148" path="res://2d/core/shape.gd" id="2_c27fk"]
+[ext_resource type="Script" uid="uid://ciu3elfjo5fls" path="res://2d/core/block.gd" id="3_pdviw"]
+[ext_resource type="PackedScene" uid="uid://318vi4v6e4m" path="res://2d/core/player.tscn" id="4_5exef"]
+[ext_resource type="PackedScene" uid="uid://cupgepauscrqu" path="res://2d/core/airlock.tscn" id="4_c27fk"]
+[ext_resource type="PackedScene" uid="uid://dpqul67we5lfb" path="res://2d/core/goal.tscn" id="5_pdviw"]
 
 [sub_resource type="Gradient" id="Gradient_c27fk"]
 offsets = PackedFloat32Array(0)

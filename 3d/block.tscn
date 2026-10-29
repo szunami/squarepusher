@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dj5p54qvby05g"]
+
+[ext_resource type="Script" uid="uid://ct4wx283hcr8u" path="res://3d/block.gd" id="1_348ib"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_rq0cl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4qbw5"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+
+[node name="Box" type="MeshInstance3D" unique_id=854321575 groups=["blocks"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7024138, 0, -3.474533)
+mesh = SubResource("BoxMesh_rq0cl")
+surface_material_override/0 = SubResource("StandardMaterial3D_4qbw5")
+script = ExtResource("1_348ib")

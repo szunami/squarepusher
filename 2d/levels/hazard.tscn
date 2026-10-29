@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dktuh71w1rnrk"]
 
-[ext_resource type="Script" uid="uid://b7hqcwn2iu148" path="res://core/shape.gd" id="1_3qtfg"]
-[ext_resource type="PackedScene" uid="uid://bi1kyhn3on8cx" path="res://core/background.tscn" id="1_luin3"]
-[ext_resource type="PackedScene" uid="uid://ca3r1kwma3e3d" path="res://core/block.tscn" id="2_76b48"]
-[ext_resource type="Script" uid="uid://ciu3elfjo5fls" path="res://core/block.gd" id="2_myn8t"]
-[ext_resource type="PackedScene" uid="uid://318vi4v6e4m" path="res://core/player.tscn" id="3_76b48"]
-[ext_resource type="Script" uid="uid://dah5xh8fgd5ym" path="res://core/lava.gd" id="4_6ws7a"]
-[ext_resource type="PackedScene" uid="uid://b7fly8xdvx8i8" path="res://core/lava.tscn" id="4_luin3"]
+[ext_resource type="Script" uid="uid://b7hqcwn2iu148" path="res://2d/core/shape.gd" id="1_3qtfg"]
+[ext_resource type="PackedScene" uid="uid://bi1kyhn3on8cx" path="res://2d/core/background.tscn" id="1_luin3"]
+[ext_resource type="PackedScene" uid="uid://ca3r1kwma3e3d" path="res://2d/core/block.tscn" id="2_76b48"]
+[ext_resource type="Script" uid="uid://ciu3elfjo5fls" path="res://2d/core/block.gd" id="2_myn8t"]
+[ext_resource type="PackedScene" uid="uid://318vi4v6e4m" path="res://2d/core/player.tscn" id="3_76b48"]
+[ext_resource type="Script" uid="uid://dah5xh8fgd5ym" path="res://2d/core/lava.gd" id="4_6ws7a"]
+[ext_resource type="PackedScene" uid="uid://b7fly8xdvx8i8" path="res://2d/core/lava.tscn" id="4_luin3"]
 
 [sub_resource type="Gradient" id="Gradient_76b48"]
 offsets = PackedFloat32Array(0.013207547)

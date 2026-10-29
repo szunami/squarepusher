@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cupgepauscrqu"]
 
-[ext_resource type="Script" uid="uid://kt1wyl6ypol3" path="res://core/airlock.gd" id="1_6hnuy"]
+[ext_resource type="Script" uid="uid://kt1wyl6ypol3" path="res://2d/core/airlock.gd" id="1_6hnuy"]
 
 [sub_resource type="Gradient" id="Gradient_c27fk"]
 offsets = PackedFloat32Array(0)
