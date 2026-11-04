@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 				if block.get_loc() in checking and !(shape in already_hit):
 					shape.set_loc(shape.get_loc() + move)
 					for sibling in shape.get_children():
-						if sibling is Block3D or (sibling is AirLock and sibling.locked):
+						if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
 							next_checking.push_back(sibling.get_loc())
 					found_collision = true
 					already_hit.push_back(shape)
@@ -63,7 +63,7 @@ func _physics_process(delta: float) -> void:
 				if airlock.get_loc() in checking and !(shape in already_hit):
 					shape.set_loc(shape.get_loc() + move)
 					for sibling in shape.get_children():
-						if sibling is Block3D or (sibling is AirLock and sibling.locked):
+						if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
 							next_checking.push_back(sibling.get_loc())
 					found_collision = true
 					already_hit.push_back(shape)
