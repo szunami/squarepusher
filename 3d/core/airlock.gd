@@ -31,7 +31,14 @@ func _physics_process(delta: float) -> void:
 
 	var any_close = false
 	for airlock in get_tree().get_nodes_in_group("airlocks"):
-		if airlock.get_loc().distance_to(get_loc()) == 1 and airlock.id == id:
+
+		var dir = Vector2.UP.rotated(rotation.y)
+		dir = Vector2i(roundi(dir.x), roundi(dir.y))
+
+		var airlock_dir = Vector2.UP.rotated(airlock.rotation.y)
+		airlock_dir = Vector2i(roundi(airlock_dir.x), roundi(airlock_dir.y))
+
+		if (airlock.get_loc() == get_loc() + dir or airlock.get_loc() == get_loc() - dir) and (airlock.get_loc() == get_loc() + airlock_dir or airlock.get_loc() == get_loc() - airlock_dir) and airlock.id == id:
 			any_close = true
 	locked = !any_close
 

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byyw427d155q4"]
 
-[ext_resource type="Script" uid="uid://b6evqs2vrlw5d" path="res://3d/floor.gd" id="1_87qjn"]
+[ext_resource type="Script" uid="uid://b6evqs2vrlw5d" path="res://3d/core/floor.gd" id="1_87qjn"]
 [ext_resource type="Texture2D" uid="uid://bj61uvseu48ck" path="res://3d/textures/50-free-textures-4+normalmaps/199_norm.JPG" id="1_vors3"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_e033y"]

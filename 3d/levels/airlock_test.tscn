@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://g0ips35tw6w"]
 
-[ext_resource type="Script" uid="uid://c6d4w61rommby" path="res://3d/shape.gd" id="1_4141d"]
-[ext_resource type="PackedScene" uid="uid://byyw427d155q4" path="res://3d/floor.tscn" id="2_4vmgh"]
-[ext_resource type="PackedScene" uid="uid://bpeg23jvxrvla" path="res://3d/airlock.tscn" id="2_c87dw"]
-[ext_resource type="PackedScene" uid="uid://dj5p54qvby05g" path="res://3d/block.tscn" id="3_c87dw"]
-[ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/player.gd" id="4_pejty"]
+[ext_resource type="Script" uid="uid://c6d4w61rommby" path="res://3d/core/shape.gd" id="1_4141d"]
+[ext_resource type="PackedScene" uid="uid://byyw427d155q4" path="res://3d/core/floor.tscn" id="2_4vmgh"]
+[ext_resource type="PackedScene" uid="uid://bpeg23jvxrvla" path="res://3d/core/airlock.tscn" id="2_c87dw"]
+[ext_resource type="PackedScene" uid="uid://dj5p54qvby05g" path="res://3d/core/block.tscn" id="3_c87dw"]
+[ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/core/player.gd" id="4_pejty"]
 [ext_resource type="Texture2D" uid="uid://cglx1jt1essud" path="res://events/bitmap.png" id="5_1bq2o"]
 [ext_resource type="Texture2D" uid="uid://bj61uvseu48ck" path="res://3d/textures/50-free-textures-4+normalmaps/199_norm.JPG" id="5_c87dw"]
-[ext_resource type="PackedScene" uid="uid://c1onsyrhndhee" path="res://3d/goal.tscn" id="6_pejty"]
+[ext_resource type="PackedScene" uid="uid://c1onsyrhndhee" path="res://3d/core/goal.tscn" id="6_pejty"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iysmm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)

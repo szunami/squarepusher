@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c1onsyrhndhee"]
 
-[ext_resource type="Script" uid="uid://dm3eqinc38x41" path="res://3d/goal.gd" id="1_lsnd3"]
+[ext_resource type="Script" uid="uid://dm3eqinc38x41" path="res://3d/core/goal.gd" id="1_lsnd3"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_e033y"]
 size = Vector2(1, 1)

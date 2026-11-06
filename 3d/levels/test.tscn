@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c7a0qkoxvr784"]
 
-[ext_resource type="Script" uid="uid://c6d4w61rommby" path="res://3d/shape.gd" id="1_qau88"]
-[ext_resource type="PackedScene" uid="uid://byyw427d155q4" path="res://3d/floor.tscn" id="2_rv2c3"]
-[ext_resource type="PackedScene" uid="uid://dj5p54qvby05g" path="res://3d/block.tscn" id="3_3nyyv"]
-[ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/player.gd" id="4_vmkju"]
+[ext_resource type="Script" uid="uid://c6d4w61rommby" path="res://3d/core/shape.gd" id="1_qau88"]
+[ext_resource type="PackedScene" uid="uid://byyw427d155q4" path="res://3d/core/floor.tscn" id="2_rv2c3"]
+[ext_resource type="PackedScene" uid="uid://dj5p54qvby05g" path="res://3d/core/block.tscn" id="3_3nyyv"]
+[ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/core/player.gd" id="4_vmkju"]
 [ext_resource type="Texture2D" uid="uid://cglx1jt1essud" path="res://events/bitmap.png" id="5_jgmnq"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iysmm"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bpeg23jvxrvla"]
 
-[ext_resource type="Script" uid="uid://y36vbpf3v7mu" path="res://3d/airlock.gd" id="1_1swlq"]
+[ext_resource type="Script" uid="uid://y36vbpf3v7mu" path="res://3d/core/airlock.gd" id="1_1swlq"]
 [ext_resource type="PackedScene" uid="uid://di6dnjik0wb7u" path="res://models/doors.tscn" id="1_smwun"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1swlq"]
