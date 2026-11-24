@@ -13,15 +13,16 @@ class_name ShapeThreeD
 		id = value
 
 
-var locs = []
+var locs: Dictionary[int, Vector2i] = {}
 
 func get_loc():
 	return loc
 
-func set_loc(new_loc: Vector2i):
-	locs.push_back(loc)
+func set_loc(new_loc: Vector2i, new_turn: int):
+	locs[new_turn] = loc
 	loc = new_loc
 
-func undo():
-	if len(locs) > 0:
-		loc = locs.pop_back()
+func undo(new_turn):
+	if locs.has(new_turn):
+		loc = locs[new_turn]
+		locs.erase(new_turn)

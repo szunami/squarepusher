@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c1onsyrhndhee"]
 
+[ext_resource type="Texture2D" uid="uid://bj61uvseu48ck" path="res://3d/textures/50-free-textures-4+normalmaps/199_norm.JPG" id="1_kt78a"]
 [ext_resource type="Script" uid="uid://dm3eqinc38x41" path="res://3d/core/goal.gd" id="1_lsnd3"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_e033y"]
@@ -10,6 +11,7 @@ resource_local_to_scene = true
 albedo_color = Color(0, 0, 0, 1)
 normal_enabled = true
 normal_scale = 8.0
+normal_texture = ExtResource("1_kt78a")
 
 [node name="Goal" type="MeshInstance3D" unique_id=1695223330 groups=["goals"]]
 mesh = SubResource("PlaneMesh_e033y")

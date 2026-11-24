@@ -4,7 +4,12 @@ extends Node3D
 
 @export var loc = Vector2i.ZERO
 
-var locs = []
+var locs: Dictionary[int, Vector2i] = {}
+
+var turn = 0
+
+func _ready() -> void:
+	locs[0] = loc
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -20,19 +25,23 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if Input.is_action_just_pressed("undo"):
-		undo()
-		for shape in get_tree().get_nodes_in_group("shapes"):
-			shape.undo()
-
-		pass
+		if turn > 0:
+			undo(turn)
+			turn = turn - 1
+			for shape in get_tree().get_nodes_in_group("shapes"):
+				shape.undo(turn)
 
 	if Input.is_action_just_pressed("up"):
+		turn += 1
 		move += Vector2i.UP
 	elif Input.is_action_just_pressed("left"):
+		turn += 1
 		move += Vector2i.LEFT
 	elif Input.is_action_just_pressed("down"):
+		turn += 1
 		move += Vector2i.DOWN
 	elif Input.is_action_just_pressed("right"):
+		turn += 1
 		move += Vector2i.RIGHT
 
 
@@ -49,7 +58,7 @@ func _physics_process(delta: float) -> void:
 			for block in get_tree().get_nodes_in_group("blocks"):
 				var shape = block.get_parent()
 				if block.get_loc() in checking and !(shape in already_hit):
-					shape.set_loc(shape.get_loc() + move)
+					shape.set_loc(shape.get_loc() + move, turn - 1)
 					for sibling in shape.get_children():
 						if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
 							next_checking.push_back(sibling.get_loc())
@@ -61,7 +70,7 @@ func _physics_process(delta: float) -> void:
 					continue
 				var shape = airlock.get_parent()
 				if airlock.get_loc() in checking and !(shape in already_hit):
-					shape.set_loc(shape.get_loc() + move)
+					shape.set_loc(shape.get_loc() + move, turn - 1)
 					for sibling in shape.get_children():
 						if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
 							next_checking.push_back(sibling.get_loc())
@@ -87,19 +96,22 @@ func _physics_process(delta: float) -> void:
 		if !any_in_place:
 			all_done = false
 	
-	if all_done:
-		print("done")
+	# if all_done:
+	# 	print("done")
 
 func get_loc():
 	return loc
 
 func set_loc(new_loc: Vector2i):
-	locs.push_back(loc)
+	print("setting ", turn, " to ", new_loc)
+	locs[turn] = loc
 	loc = new_loc
 
-func undo():
-	if len(locs) > 0:
-		loc = locs.pop_back()
+func undo(new_turn):
+	print("undoing ", new_turn)
+	if locs.has(new_turn):
+		loc = locs[new_turn]
+		locs.erase(new_turn)
 
 func expand(v: Vector2i, y: float) -> Vector3:
 	return Vector3(v.x, y, v.y)

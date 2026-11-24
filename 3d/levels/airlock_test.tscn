@@ -985,9 +985,9 @@ loc = Vector2i(12, -6)
 id = 3
 
 [node name="Airlock2" parent="Shape7" unique_id=634553364 instance=ExtResource("2_c87dw")]
-transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 6, 0, -4)
-loc = Vector2i(-6, 2)
-id = 7
+transform = Transform3D(0.9999999, 0, 0, 0, 1, 0, 0, 0, 0.9999999, 15, 0, -4)
+loc = Vector2i(3, 2)
+id = 2
 
 [node name="Box" parent="Shape7" unique_id=650989262 instance=ExtResource("3_c87dw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -6)
