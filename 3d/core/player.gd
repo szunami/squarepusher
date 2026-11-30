@@ -52,16 +52,25 @@ func _physics_process(delta: float) -> void:
 		var next_checking = []
 		var already_hit = []
 
+		var to_update = []
+
+		var hit_immovable = false
+
 		while found_collision:
 
 			found_collision = false
 			for block in get_tree().get_nodes_in_group("blocks"):
 				var shape = block.get_parent()
 				if block.get_loc() in checking and !(shape in already_hit):
-					shape.set_loc(shape.get_loc() + move, turn - 1)
+
+					if shape is Immovable:
+						hit_immovable = true
+						print('hit immovable!')
+
+					to_update.push_back(shape)
 					for sibling in shape.get_children():
 						if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
-							next_checking.push_back(sibling.get_loc())
+							next_checking.push_back(sibling.get_loc() + move)
 					found_collision = true
 					already_hit.push_back(shape)
 
@@ -70,15 +79,18 @@ func _physics_process(delta: float) -> void:
 					continue
 				var shape = airlock.get_parent()
 				if airlock.get_loc() in checking and !(shape in already_hit):
-					shape.set_loc(shape.get_loc() + move, turn - 1)
+					to_update.push_back(shape)
 					for sibling in shape.get_children():
 						if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
 							next_checking.push_back(sibling.get_loc())
 					found_collision = true
 					already_hit.push_back(shape)
 			checking = next_checking
-		
-		set_loc(loc + move)
+
+		if !hit_immovable:
+			for shape in to_update:
+					shape.set_loc(shape.get_loc() + move, turn - 1)
+			set_loc(loc + move)
 
 	for lava in get_tree().get_nodes_in_group("lava"):
 		if lava.get_loc() == loc:

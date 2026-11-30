@@ -15,7 +15,7 @@ func _physics_process(delta: float) -> void:
 	global_position = global_position.move_toward(expand(get_loc(), global_position.y), 0.25)
 
 func get_loc():
-	if get_parent() != null and (get_parent() is ShapeThreeD):
+	if get_parent() != null and (get_parent() is ShapeThreeD or get_parent() is Immovable):
 		return get_parent().loc + loc
 	else:
 		return loc
