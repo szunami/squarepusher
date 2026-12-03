@@ -82,7 +82,7 @@ func _physics_process(delta: float) -> void:
 					to_update.push_back(shape)
 					for sibling in shape.get_children():
 						if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
-							next_checking.push_back(sibling.get_loc())
+							next_checking.push_back(sibling.get_loc() + move)
 					found_collision = true
 					already_hit.push_back(shape)
 			checking = next_checking

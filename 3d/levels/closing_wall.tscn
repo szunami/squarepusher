@@ -20,6 +20,13 @@ sky_material = SubResource("ProceduralSkyMaterial_iysmm")
 background_mode = 2
 sky = SubResource("Sky_58ob6")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eo4cf"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+normal_enabled = true
+normal_scale = 8.0
+normal_texture = ExtResource("3_v03wb")
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xjihx"]
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
@@ -37,9 +44,6 @@ normal_texture = ExtResource("3_v03wb")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nrtpd"]
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
-normal_enabled = true
-normal_scale = 8.0
-normal_texture = ExtResource("3_v03wb")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ojcuj"]
 resource_local_to_scene = true
@@ -53,11 +57,15 @@ albedo_color = Color(1, 0, 0, 1)
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_daopn"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8oi8u"]
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ite5"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_daopn"]
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 
@@ -66,6 +74,14 @@ resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ormak"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rg17"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqsr3"]
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 
@@ -97,19 +113,15 @@ albedo_color = Color(1, 0, 0, 1)
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q743y"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6e0dx"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yu0uv"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0220h"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3i6a"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3856s"]
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 
@@ -141,6 +153,10 @@ albedo_color = Color(1, 0, 0, 1)
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihpwt"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ch8t6"]
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
@@ -153,95 +169,64 @@ albedo_color = Color(1, 0, 0, 1)
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37fxj"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6t30e"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tipyk"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0hoa1"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jn100"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upix1"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjvk7"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ppmpg"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kckok"]
-resource_local_to_scene = true
-albedo_color = Color(1, 0, 0, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c5p80"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t2ojq"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nofui"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5l0d"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4143"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq78h"]
 resource_local_to_scene = true
 albedo_color = Color(1, 0, 0, 1)
 normal_enabled = true
 normal_scale = 8.0
 normal_texture = ExtResource("3_v03wb")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq78h"]
-resource_local_to_scene = true
-albedo_color = Color(0, 1, 0, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iygdy"]
 resource_local_to_scene = true
 albedo_color = Color(0, 1, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8oi8u"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_37fxj"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6t30e"]
 resource_local_to_scene = true
 albedo_color = Color(0, 0, 1, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8kauk"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tipyk"]
 resource_local_to_scene = true
 albedo_color = Color(0, 0, 1, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mix6c"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0hoa1"]
 resource_local_to_scene = true
 albedo_color = Color(1, 1, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymrax"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jn100"]
 resource_local_to_scene = true
 albedo_color = Color(1, 1, 0, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t2ojq"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upix1"]
 resource_local_to_scene = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nofui"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kckok"]
 resource_local_to_scene = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5l0d"]
-resource_local_to_scene = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4143"]
-resource_local_to_scene = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vg8o"]
-resource_local_to_scene = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rg17"]
-resource_local_to_scene = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yqsr3"]
-resource_local_to_scene = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q743y"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rihm1"]
 resource_local_to_scene = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ccitl"]
@@ -263,6 +248,15 @@ resource_local_to_scene = true
 resource_local_to_scene = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sl1of"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8kauk"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mix6c"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymrax"]
 resource_local_to_scene = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_que73"]
@@ -296,15 +290,6 @@ resource_local_to_scene = true
 resource_local_to_scene = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_480fa"]
-resource_local_to_scene = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6e0dx"]
-resource_local_to_scene = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ihpwt"]
-resource_local_to_scene = true
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rihm1"]
 resource_local_to_scene = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tyvbt"]
@@ -379,19 +364,34 @@ resource_local_to_scene = true
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5brh"]
 resource_local_to_scene = true
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eo4cf"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjvk7"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ppmpg"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vg8o"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kwqxi"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_id2wb"]
+resource_local_to_scene = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0220h"]
 resource_local_to_scene = true
 albedo_color = Color(0, 1, 0, 1)
 normal_enabled = true
 normal_texture = ExtResource("3_v03wb")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kwqxi"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3i6a"]
 resource_local_to_scene = true
 albedo_color = Color(0, 0, 1, 1)
 normal_enabled = true
 normal_texture = ExtResource("3_v03wb")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_id2wb"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3856s"]
 resource_local_to_scene = true
 albedo_color = Color(1, 1, 0, 1)
 normal_enabled = true
@@ -417,205 +417,205 @@ id = 1
 
 [node name="Floor3" parent="Shape3" unique_id=1581792047 instance=ExtResource("4_nrtpd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_xjihx")
+surface_material_override/0 = SubResource("StandardMaterial3D_eo4cf")
 
 [node name="Floor5" parent="Shape3" unique_id=1071077611 instance=ExtResource("4_nrtpd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_v03wb")
+surface_material_override/0 = SubResource("StandardMaterial3D_xjihx")
 
 [node name="Floor25" parent="Shape3" unique_id=1065393579 instance=ExtResource("4_nrtpd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, -0.5, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_nrtpd")
+surface_material_override/0 = SubResource("StandardMaterial3D_v03wb")
 loc = Vector2i(-5, 0)
 
 [node name="Box3" parent="Shape3" unique_id=2125883285 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_ojcuj")
+surface_material_override/0 = SubResource("StandardMaterial3D_nrtpd")
 loc = Vector2i(2, 2)
 
 [node name="Box4" parent="Shape3" unique_id=1691325059 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_y21jk")
+surface_material_override/0 = SubResource("StandardMaterial3D_ojcuj")
 loc = Vector2i(2, -4)
 
 [node name="Box8" parent="Shape3" unique_id=1164869740 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_nhbyg")
+surface_material_override/0 = SubResource("StandardMaterial3D_y21jk")
 loc = Vector2i(-2, 2)
 
 [node name="Box12" parent="Shape3" unique_id=1050705141 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_daopn")
+surface_material_override/0 = SubResource("StandardMaterial3D_nhbyg")
 loc = Vector2i(0, -4)
 
 [node name="Box17" parent="Shape3" unique_id=854321575 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_4ite5")
+surface_material_override/0 = SubResource("StandardMaterial3D_8oi8u")
 loc = Vector2i(-1, -4)
 
 [node name="Box18" parent="Shape3" unique_id=1502115344 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_mf4t8")
+surface_material_override/0 = SubResource("StandardMaterial3D_4ite5")
 loc = Vector2i(-2, -4)
 
 [node name="Box19" parent="Shape3" unique_id=1789445621 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_ormak")
+surface_material_override/0 = SubResource("StandardMaterial3D_daopn")
 loc = Vector2i(-3, -4)
 
 [node name="Box13" parent="Shape3" unique_id=207564301 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_eu8of")
+surface_material_override/0 = SubResource("StandardMaterial3D_mf4t8")
 loc = Vector2i(1, -4)
 
 [node name="Box26" parent="Shape3" unique_id=74760187 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_bnr6a")
+surface_material_override/0 = SubResource("StandardMaterial3D_ormak")
 loc = Vector2i(3, -4)
 
 [node name="Box27" parent="Shape3" unique_id=1600556050 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_gl5tw")
+surface_material_override/0 = SubResource("StandardMaterial3D_7rg17")
 loc = Vector2i(4, -4)
 
 [node name="Box28" parent="Shape3" unique_id=571219574 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_ot35t")
+surface_material_override/0 = SubResource("StandardMaterial3D_yqsr3")
 loc = Vector2i(5, -4)
 
 [node name="Box29" parent="Shape3" unique_id=1478561280 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_vl3cs")
+surface_material_override/0 = SubResource("StandardMaterial3D_eu8of")
 loc = Vector2i(6, -4)
 
 [node name="Box14" parent="Shape3" unique_id=173832782 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_omskg")
+surface_material_override/0 = SubResource("StandardMaterial3D_bnr6a")
 loc = Vector2i(-1, 2)
 
 [node name="Box15" parent="Shape3" unique_id=545404828 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_fu8fi")
+surface_material_override/0 = SubResource("StandardMaterial3D_gl5tw")
 loc = Vector2i(0, 2)
 
 [node name="Box50" parent="Shape3" unique_id=530940891 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_yu0uv")
+surface_material_override/0 = SubResource("StandardMaterial3D_ot35t")
 loc = Vector2i(-3, 2)
 
 [node name="Box9" parent="Shape3" unique_id=325121808 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_0220h")
+surface_material_override/0 = SubResource("StandardMaterial3D_vl3cs")
 loc = Vector2i(-4, 2)
 
 [node name="Box51" parent="Shape3" unique_id=1248631555 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_w3i6a")
+surface_material_override/0 = SubResource("StandardMaterial3D_omskg")
 loc = Vector2i(-5, 2)
 
 [node name="Box52" parent="Shape3" unique_id=805567114 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_3856s")
+surface_material_override/0 = SubResource("StandardMaterial3D_fu8fi")
 loc = Vector2i(-6, 2)
 
 [node name="Box16" parent="Shape3" unique_id=1831363856 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_yqc0f")
+surface_material_override/0 = SubResource("StandardMaterial3D_q743y")
 loc = Vector2i(1, 2)
 
 [node name="Box36" parent="Shape3" unique_id=1743020025 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_0tcdq")
+surface_material_override/0 = SubResource("StandardMaterial3D_6e0dx")
 loc = Vector2i(5, 2)
 
 [node name="Box37" parent="Shape3" unique_id=335293615 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_avxld")
+surface_material_override/0 = SubResource("StandardMaterial3D_yu0uv")
 loc = Vector2i(3, 2)
 
 [node name="Box38" parent="Shape3" unique_id=1499757156 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_k1ver")
+surface_material_override/0 = SubResource("StandardMaterial3D_yqc0f")
 loc = Vector2i(4, 2)
 
 [node name="Box30" parent="Shape3" unique_id=1442981909 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_sw2ka")
+surface_material_override/0 = SubResource("StandardMaterial3D_0tcdq")
 loc = Vector2i(6, 0)
 
 [node name="Box31" parent="Shape3" unique_id=328897025 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_xxtqi")
+surface_material_override/0 = SubResource("StandardMaterial3D_avxld")
 loc = Vector2i(6, 2)
 
 [node name="Box32" parent="Shape3" unique_id=394999397 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_go2lm")
+surface_material_override/0 = SubResource("StandardMaterial3D_k1ver")
 loc = Vector2i(6, -4)
 
 [node name="Box63" parent="Shape3" unique_id=1961752222 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -1)
-surface_material_override/0 = SubResource("StandardMaterial3D_ch8t6")
+surface_material_override/0 = SubResource("StandardMaterial3D_sw2ka")
 loc = Vector2i(6, -1)
 
 [node name="Box64" parent="Shape3" unique_id=1908890617 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
-surface_material_override/0 = SubResource("StandardMaterial3D_ecejr")
+surface_material_override/0 = SubResource("StandardMaterial3D_xxtqi")
 loc = Vector2i(6, -2)
 
 [node name="Box65" parent="Shape3" unique_id=580913031 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 1)
-surface_material_override/0 = SubResource("StandardMaterial3D_drh35")
+surface_material_override/0 = SubResource("StandardMaterial3D_go2lm")
 loc = Vector2i(6, 1)
 
 [node name="Box33" parent="Shape3" unique_id=1394622396 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_37fxj")
+surface_material_override/0 = SubResource("StandardMaterial3D_ihpwt")
 loc = Vector2i(-7, -4)
 
 [node name="Box34" parent="Shape3" unique_id=1847340875 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_6t30e")
+surface_material_override/0 = SubResource("StandardMaterial3D_ch8t6")
 loc = Vector2i(-7, 0)
 
 [node name="Box35" parent="Shape3" unique_id=1393272363 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_tipyk")
+surface_material_override/0 = SubResource("StandardMaterial3D_ecejr")
 loc = Vector2i(-7, 2)
 
 [node name="Box41" parent="Shape3" unique_id=694504769 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -4)
-surface_material_override/0 = SubResource("StandardMaterial3D_0hoa1")
+surface_material_override/0 = SubResource("StandardMaterial3D_drh35")
 loc = Vector2i(-7, -4)
 
 [node name="Box66" parent="Shape3" unique_id=1475521109 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -1)
-surface_material_override/0 = SubResource("StandardMaterial3D_jn100")
+surface_material_override/0 = SubResource("StandardMaterial3D_c5p80")
 loc = Vector2i(-7, -1)
 
 [node name="Box67" parent="Shape3" unique_id=1397413001 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -2)
-surface_material_override/0 = SubResource("StandardMaterial3D_upix1")
+surface_material_override/0 = SubResource("StandardMaterial3D_t2ojq")
 loc = Vector2i(-7, -2)
 
 [node name="Box69" parent="Shape3" unique_id=1053189428 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3)
-surface_material_override/0 = SubResource("StandardMaterial3D_gjvk7")
+surface_material_override/0 = SubResource("StandardMaterial3D_nofui")
 loc = Vector2i(6, -3)
 
 [node name="Box70" parent="Shape3" unique_id=1431159951 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -3)
-surface_material_override/0 = SubResource("StandardMaterial3D_ppmpg")
+surface_material_override/0 = SubResource("StandardMaterial3D_s5l0d")
 loc = Vector2i(-7, -3)
 
 [node name="Box68" parent="Shape3" unique_id=1081099694 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 1)
-surface_material_override/0 = SubResource("StandardMaterial3D_kckok")
+surface_material_override/0 = SubResource("StandardMaterial3D_h4143")
 loc = Vector2i(-7, 1)
 
 [node name="Floor18" parent="Shape3" unique_id=1866935239 instance=ExtResource("4_nrtpd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 2)
-surface_material_override/0 = SubResource("StandardMaterial3D_c5p80")
+surface_material_override/0 = SubResource("StandardMaterial3D_pq78h")
 loc = Vector2i(0, 2)
 
 [node name="Shape6" type="Node3D" parent="." unique_id=828996677 groups=["shapes"]]
@@ -625,11 +625,11 @@ id = 2
 
 [node name="Box" parent="Shape6" unique_id=576437408 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_pq78h")
+surface_material_override/0 = SubResource("StandardMaterial3D_iygdy")
 
 [node name="Box2" parent="Shape6" unique_id=732029222 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_iygdy")
+surface_material_override/0 = SubResource("StandardMaterial3D_37fxj")
 loc = Vector2i(5, 0)
 
 [node name="Shape7" type="Node3D" parent="." unique_id=1783888696 groups=["shapes"]]
@@ -639,11 +639,11 @@ id = 3
 
 [node name="Box" parent="Shape7" unique_id=2055814823 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1)
-surface_material_override/0 = SubResource("StandardMaterial3D_8oi8u")
+surface_material_override/0 = SubResource("StandardMaterial3D_6t30e")
 
 [node name="Box2" parent="Shape7" unique_id=1656568403 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -1)
-surface_material_override/0 = SubResource("StandardMaterial3D_8kauk")
+surface_material_override/0 = SubResource("StandardMaterial3D_tipyk")
 loc = Vector2i(5, 0)
 
 [node name="Shape8" type="Node3D" parent="." unique_id=196087422 groups=["shapes"]]
@@ -653,11 +653,11 @@ id = 4
 
 [node name="Box" parent="Shape8" unique_id=285214241 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
-surface_material_override/0 = SubResource("StandardMaterial3D_mix6c")
+surface_material_override/0 = SubResource("StandardMaterial3D_0hoa1")
 
 [node name="Box2" parent="Shape8" unique_id=993596137 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -2)
-surface_material_override/0 = SubResource("StandardMaterial3D_ymrax")
+surface_material_override/0 = SubResource("StandardMaterial3D_jn100")
 loc = Vector2i(5, 0)
 
 [node name="Shape4" type="Node3D" parent="." unique_id=897389802 groups=["shapes"]]
@@ -676,284 +676,284 @@ loc = Vector2i(-5, 5)
 
 [node name="Box" parent="ImmovableShape" unique_id=1839803645 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1)
-surface_material_override/0 = SubResource("StandardMaterial3D_t2ojq")
+surface_material_override/0 = SubResource("StandardMaterial3D_upix1")
 loc = Vector2i(0, -4)
 
 [node name="Box2" parent="ImmovableShape" unique_id=2129220797 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -1)
-surface_material_override/0 = SubResource("StandardMaterial3D_nofui")
+surface_material_override/0 = SubResource("StandardMaterial3D_kckok")
 loc = Vector2i(0, -6)
 
 [node name="Box3" parent="ImmovableShape" unique_id=1720450983 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_s5l0d")
+surface_material_override/0 = SubResource("StandardMaterial3D_rihm1")
 loc = Vector2i(0, -5)
 
 [node name="Box4" parent="ImmovableShape" unique_id=144709207 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -2)
-surface_material_override/0 = SubResource("StandardMaterial3D_h4143")
+surface_material_override/0 = SubResource("StandardMaterial3D_ccitl")
 loc = Vector2i(0, -7)
 
 [node name="Box53" parent="ImmovableShape" unique_id=1207024551 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -3)
-surface_material_override/0 = SubResource("StandardMaterial3D_8vg8o")
+surface_material_override/0 = SubResource("StandardMaterial3D_w4u57")
 loc = Vector2i(0, -8)
 
 [node name="Box5" parent="ImmovableShape" unique_id=129727292 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_7rg17")
+surface_material_override/0 = SubResource("StandardMaterial3D_3v1yh")
 loc = Vector2i(0, -10)
 
 [node name="Box6" parent="ImmovableShape" unique_id=290663965 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_yqsr3")
+surface_material_override/0 = SubResource("StandardMaterial3D_6yx8y")
 loc = Vector2i(1, -10)
 
 [node name="Box7" parent="ImmovableShape" unique_id=85083197 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_q743y")
+surface_material_override/0 = SubResource("StandardMaterial3D_ow0ob")
 loc = Vector2i(-1, -10)
 
 [node name="Box11" parent="ImmovableShape" unique_id=1103755607 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_ccitl")
+surface_material_override/0 = SubResource("StandardMaterial3D_pknxl")
 loc = Vector2i(3, -10)
 
 [node name="Box12" parent="ImmovableShape" unique_id=1705562842 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_w4u57")
+surface_material_override/0 = SubResource("StandardMaterial3D_sl1of")
 loc = Vector2i(4, -10)
 
 [node name="Box13" parent="ImmovableShape" unique_id=1952082725 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_3v1yh")
+surface_material_override/0 = SubResource("StandardMaterial3D_8kauk")
 loc = Vector2i(2, -10)
 
 [node name="Box14" parent="ImmovableShape" unique_id=386550004 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_6yx8y")
+surface_material_override/0 = SubResource("StandardMaterial3D_mix6c")
 loc = Vector2i(6, -10)
 
 [node name="Box15" parent="ImmovableShape" unique_id=1900731822 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_ow0ob")
+surface_material_override/0 = SubResource("StandardMaterial3D_ymrax")
 loc = Vector2i(7, -10)
 
 [node name="Box16" parent="ImmovableShape" unique_id=766579510 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_pknxl")
+surface_material_override/0 = SubResource("StandardMaterial3D_que73")
 loc = Vector2i(5, -10)
 
 [node name="Box17" parent="ImmovableShape" unique_id=2004055909 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_sl1of")
+surface_material_override/0 = SubResource("StandardMaterial3D_k2jwi")
 loc = Vector2i(9, -10)
 
 [node name="Box18" parent="ImmovableShape" unique_id=37410727 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_que73")
+surface_material_override/0 = SubResource("StandardMaterial3D_8f2gc")
 loc = Vector2i(10, -10)
 
 [node name="Box19" parent="ImmovableShape" unique_id=1436054447 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_k2jwi")
+surface_material_override/0 = SubResource("StandardMaterial3D_ffhsk")
 loc = Vector2i(8, -10)
 
 [node name="Box20" parent="ImmovableShape" unique_id=550631440 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_8f2gc")
+surface_material_override/0 = SubResource("StandardMaterial3D_yxga2")
 loc = Vector2i(3, -2)
 
 [node name="Box21" parent="ImmovableShape" unique_id=1598474551 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_ffhsk")
+surface_material_override/0 = SubResource("StandardMaterial3D_xexf6")
 loc = Vector2i(4, -2)
 
 [node name="Box22" parent="ImmovableShape" unique_id=261103926 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_yxga2")
+surface_material_override/0 = SubResource("StandardMaterial3D_llamw")
 loc = Vector2i(2, -2)
 
 [node name="Box23" parent="ImmovableShape" unique_id=1354077917 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_xexf6")
+surface_material_override/0 = SubResource("StandardMaterial3D_8kf1h")
 loc = Vector2i(6, -2)
 
 [node name="Box24" parent="ImmovableShape" unique_id=818868025 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_llamw")
+surface_material_override/0 = SubResource("StandardMaterial3D_yof7o")
 loc = Vector2i(7, -2)
 
 [node name="Box25" parent="ImmovableShape" unique_id=1110473672 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_8kf1h")
+surface_material_override/0 = SubResource("StandardMaterial3D_6lskw")
 loc = Vector2i(5, -2)
 
 [node name="Box26" parent="ImmovableShape" unique_id=1043591041 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_yof7o")
+surface_material_override/0 = SubResource("StandardMaterial3D_480fa")
 loc = Vector2i(9, -2)
 
 [node name="Box27" parent="ImmovableShape" unique_id=1478830315 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_6lskw")
+surface_material_override/0 = SubResource("StandardMaterial3D_tyvbt")
 loc = Vector2i(10, -2)
 
 [node name="Box28" parent="ImmovableShape" unique_id=105368182 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_480fa")
+surface_material_override/0 = SubResource("StandardMaterial3D_bnwj1")
 loc = Vector2i(8, -2)
 
 [node name="Box8" parent="ImmovableShape" unique_id=487978385 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_6e0dx")
+surface_material_override/0 = SubResource("StandardMaterial3D_olkc6")
 loc = Vector2i(0, -2)
 
 [node name="Box9" parent="ImmovableShape" unique_id=768522387 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_ihpwt")
+surface_material_override/0 = SubResource("StandardMaterial3D_pgxvw")
 loc = Vector2i(1, -2)
 
 [node name="Box10" parent="ImmovableShape" unique_id=1547072415 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_rihm1")
+surface_material_override/0 = SubResource("StandardMaterial3D_j5e72")
 loc = Vector2i(-1, -2)
 
 [node name="Box29" parent="ImmovableShape" unique_id=1320056621 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_tyvbt")
+surface_material_override/0 = SubResource("StandardMaterial3D_5oow5")
 loc = Vector2i(-12, -10)
 
 [node name="Box30" parent="ImmovableShape" unique_id=511918263 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_bnwj1")
+surface_material_override/0 = SubResource("StandardMaterial3D_g78km")
 loc = Vector2i(-11, -10)
 
 [node name="Box31" parent="ImmovableShape" unique_id=1321673397 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_olkc6")
+surface_material_override/0 = SubResource("StandardMaterial3D_lr3px")
 loc = Vector2i(-13, -10)
 
 [node name="Box32" parent="ImmovableShape" unique_id=581626281 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_pgxvw")
+surface_material_override/0 = SubResource("StandardMaterial3D_xguuu")
 loc = Vector2i(-9, -10)
 
 [node name="Box33" parent="ImmovableShape" unique_id=1701152313 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_j5e72")
+surface_material_override/0 = SubResource("StandardMaterial3D_tw1yy")
 loc = Vector2i(-8, -10)
 
 [node name="Box34" parent="ImmovableShape" unique_id=192335557 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_5oow5")
+surface_material_override/0 = SubResource("StandardMaterial3D_c24ye")
 loc = Vector2i(-10, -10)
 
 [node name="Box35" parent="ImmovableShape" unique_id=1035926495 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_g78km")
+surface_material_override/0 = SubResource("StandardMaterial3D_8404w")
 loc = Vector2i(-6, -10)
 
 [node name="Box36" parent="ImmovableShape" unique_id=1400991975 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_lr3px")
+surface_material_override/0 = SubResource("StandardMaterial3D_wdot8")
 loc = Vector2i(-5, -10)
 
 [node name="Box37" parent="ImmovableShape" unique_id=302814584 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_xguuu")
+surface_material_override/0 = SubResource("StandardMaterial3D_c4gi5")
 loc = Vector2i(-7, -10)
 
 [node name="Box38" parent="ImmovableShape" unique_id=1843429892 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_tw1yy")
+surface_material_override/0 = SubResource("StandardMaterial3D_qvj1t")
 loc = Vector2i(-3, -10)
 
 [node name="Box39" parent="ImmovableShape" unique_id=1363371886 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_c24ye")
+surface_material_override/0 = SubResource("StandardMaterial3D_0oiue")
 loc = Vector2i(-2, -10)
 
 [node name="Box40" parent="ImmovableShape" unique_id=343859486 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -5)
-surface_material_override/0 = SubResource("StandardMaterial3D_8404w")
+surface_material_override/0 = SubResource("StandardMaterial3D_7nq3d")
 loc = Vector2i(-4, -10)
 
 [node name="Box41" parent="ImmovableShape" unique_id=609775192 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_wdot8")
+surface_material_override/0 = SubResource("StandardMaterial3D_km34u")
 loc = Vector2i(-9, -2)
 
 [node name="Box42" parent="ImmovableShape" unique_id=2039949872 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_c4gi5")
+surface_material_override/0 = SubResource("StandardMaterial3D_fceot")
 loc = Vector2i(-8, -2)
 
 [node name="Box43" parent="ImmovableShape" unique_id=2033182527 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_qvj1t")
+surface_material_override/0 = SubResource("StandardMaterial3D_ughim")
 loc = Vector2i(-10, -2)
 
 [node name="Box44" parent="ImmovableShape" unique_id=1972569592 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_0oiue")
+surface_material_override/0 = SubResource("StandardMaterial3D_7dma1")
 loc = Vector2i(-6, -2)
 
 [node name="Box45" parent="ImmovableShape" unique_id=1943405073 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_7nq3d")
+surface_material_override/0 = SubResource("StandardMaterial3D_osg1h")
 loc = Vector2i(-5, -2)
 
 [node name="Box46" parent="ImmovableShape" unique_id=1878555220 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_km34u")
+surface_material_override/0 = SubResource("StandardMaterial3D_k3iro")
 loc = Vector2i(-7, -2)
 
 [node name="Box47" parent="ImmovableShape" unique_id=912478987 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_fceot")
+surface_material_override/0 = SubResource("StandardMaterial3D_s5brh")
 loc = Vector2i(-3, -2)
 
 [node name="Box48" parent="ImmovableShape" unique_id=1912453453 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_ughim")
+surface_material_override/0 = SubResource("StandardMaterial3D_gjvk7")
 loc = Vector2i(-2, -2)
 
 [node name="Box49" parent="ImmovableShape" unique_id=1636921028 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_7dma1")
+surface_material_override/0 = SubResource("StandardMaterial3D_ppmpg")
 loc = Vector2i(-4, -2)
 
 [node name="Box50" parent="ImmovableShape" unique_id=1871803041 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_osg1h")
+surface_material_override/0 = SubResource("StandardMaterial3D_8vg8o")
 loc = Vector2i(-12, -2)
 
 [node name="Box51" parent="ImmovableShape" unique_id=1349592451 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_k3iro")
+surface_material_override/0 = SubResource("StandardMaterial3D_kwqxi")
 loc = Vector2i(-11, -2)
 
 [node name="Box52" parent="ImmovableShape" unique_id=862395769 instance=ExtResource("5_ojcuj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 3)
-surface_material_override/0 = SubResource("StandardMaterial3D_s5brh")
+surface_material_override/0 = SubResource("StandardMaterial3D_id2wb")
 loc = Vector2i(-13, -2)
 
 [node name="Goal" parent="ImmovableShape" unique_id=1695223330 instance=ExtResource("2_xjihx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.5, -2)
-surface_material_override/0 = SubResource("StandardMaterial3D_eo4cf")
+surface_material_override/0 = SubResource("StandardMaterial3D_0220h")
 loc = Vector2i(-4, -2)
 id = 2
 
 [node name="Goal2" parent="ImmovableShape" unique_id=783409823 instance=ExtResource("2_xjihx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.5, 0)
-surface_material_override/0 = SubResource("StandardMaterial3D_kwqxi")
+surface_material_override/0 = SubResource("StandardMaterial3D_w3i6a")
 loc = Vector2i(-4, 0)
 id = 3
 
 [node name="Goal3" parent="ImmovableShape" unique_id=1731997389 instance=ExtResource("2_xjihx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, -0.5, -1)
-surface_material_override/0 = SubResource("StandardMaterial3D_id2wb")
+surface_material_override/0 = SubResource("StandardMaterial3D_3856s")
 loc = Vector2i(-4, -1)
 id = 4
 
