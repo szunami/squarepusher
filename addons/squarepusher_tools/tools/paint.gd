@@ -47,7 +47,8 @@ func _forward_3d_gui_input(camera: Camera3D, event: InputEvent) -> bool:
 			if not key.pressed:
 				_finish_stroke()
 			return true  # Swallow repeats and the release of the stroke key.
-		if key.pressed and not key.echo and not (key.ctrl_pressed or key.meta_pressed or key.alt_pressed):
+		if key.pressed and not key.echo and not (key.ctrl_pressed or key.meta_pressed or key.alt_pressed) \
+				and not is_freelook_active():
 			for brush in BRUSHES:
 				if brush.key == key.keycode and brush.shift == key.shift_pressed:
 					return _start_stroke(camera, brush)

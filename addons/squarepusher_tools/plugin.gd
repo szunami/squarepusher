@@ -8,6 +8,7 @@ extends EditorPlugin
 const TOOLS: Array[Script] = [
 	preload("res://addons/squarepusher_tools/tools/hover_coordinates.gd"),
 	preload("res://addons/squarepusher_tools/tools/paint.gd"),
+	preload("res://addons/squarepusher_tools/tools/add_shape.gd"),
 ]
 
 var _tools: Array = []

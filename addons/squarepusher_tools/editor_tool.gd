@@ -61,3 +61,9 @@ static func mouse_to_plane(vp: Viewport, camera: Camera3D, height := 0.0) -> Var
 	var origin := camera.project_ray_origin(mouse)
 	var dir := camera.project_ray_normal(mouse)
 	return Plane(Vector3.UP, height).intersects_ray(origin, dir)
+
+
+# True while the right mouse button is held, i.e. the editor's WASD freelook
+# is in use, so tools shouldn't treat those keys as shortcuts.
+static func is_freelook_active() -> bool:
+	return Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)

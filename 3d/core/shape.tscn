@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bjnkju7pgghx2"]
+
+[ext_resource type="Script" uid="uid://c6d4w61rommby" path="res://3d/core/shape.gd" id="1_66phf"]
+
+[node name="Shape4" type="Node3D" unique_id=280553205 groups=["shapes"]]
+script = ExtResource("1_66phf")
+loc = Vector2i(10, -3)
+id = 2
