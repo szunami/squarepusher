@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://chf0nsqyry1qj"]
+
+[ext_resource type="Script" uid="uid://bo6mcrk78bd44" path="res://3d/core/immovable.gd" id="1_2fde2"]
+
+[node name="ImmovableShape" type="Node3D" unique_id=693179613 groups=["immovables"]]
+script = ExtResource("1_2fde2")
+loc = Vector2i(0, 5)

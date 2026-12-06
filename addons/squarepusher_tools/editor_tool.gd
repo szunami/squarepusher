@@ -67,3 +67,15 @@ static func mouse_to_plane(vp: Viewport, camera: Camera3D, height := 0.0) -> Var
 # is in use, so tools shouldn't treat those keys as shortcuts.
 static func is_freelook_active() -> bool:
 	return Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+
+
+# The nodes behind an object passed to _handles(). With several nodes
+# selected the editor passes a MultiNodeEdit instead of a Node, so fall back
+# to the current selection.
+static func nodes_for(object: Object) -> Array[Node]:
+	var nodes: Array[Node] = []
+	if object is Node:
+		nodes.append(object)
+	elif object != null and object.get_class() == "MultiNodeEdit":
+		nodes.assign(EditorInterface.get_selection().get_selected_nodes())
+	return nodes

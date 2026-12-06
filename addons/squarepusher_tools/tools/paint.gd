@@ -5,19 +5,24 @@ extends "res://addons/squarepusher_tools/editor_tool.gd"
 # press a brush key over a 3D viewport to add that piece to the shape at the
 # grid cell under the mouse (y=0 plane). Hold the key and move the mouse to
 # paint every cell you pass over; releasing it ends the stroke. Each stroke is
-# one undo step. Cells that already hold a block or airlock are skipped.
+# one undo step. Cells that already hold a block or airlock are skipped for
+# block/airlock brushes; the goal brush only skips cells that hold a goal
+# (goals sit on the floor, under where a block ends up).
 # When a stroke ends, the pieces it added are selected.
 #
 # To add a brush, add an entry to BRUSHES.
 
 const BLOCK_SCENE := preload("res://3d/core/block.tscn")
 const AIRLOCK_SCENE := preload("res://3d/core/airlock.tscn")
+const GOAL_SCENE := preload("res://3d/core/goal.tscn")
 
-# key, shift held, scene, node name, y rotation in degrees.
+# key, shift held, scene, node name, y rotation in degrees, y position.
 const BRUSHES := [
-	{"key": KEY_B, "shift": false, "scene": BLOCK_SCENE, "name": "Box", "rotation": 0.0},
-	{"key": KEY_A, "shift": false, "scene": AIRLOCK_SCENE, "name": "Airlock", "rotation": 0.0},
-	{"key": KEY_A, "shift": true, "scene": AIRLOCK_SCENE, "name": "Airlock", "rotation": 90.0},
+	{"key": KEY_B, "shift": false, "scene": BLOCK_SCENE, "name": "Box", "rotation": 0.0, "y": 0.0},
+	{"key": KEY_A, "shift": false, "scene": AIRLOCK_SCENE, "name": "Airlock", "rotation": 0.0, "y": 0.0},
+	{"key": KEY_A, "shift": true, "scene": AIRLOCK_SCENE, "name": "Airlock", "rotation": 90.0, "y": 0.0},
+	# Goals sit on the floor, like the hand-placed ones in existing levels.
+	{"key": KEY_G, "shift": false, "scene": GOAL_SCENE, "name": "Goal", "rotation": 0.0, "y": -0.5},
 ]
 
 var _shape: Node = null          # Shape being painted into, null when not painting.
@@ -30,8 +35,19 @@ func _exit() -> void:
 	_finish_stroke()
 
 
+# Handles one node, or a multi-selection that all belongs to one shape
+# (e.g. the pieces left selected after a stroke).
 func _handles(object: Object) -> bool:
-	return object is Node and _find_shape(object) != null
+	var nodes := nodes_for(object)
+	if nodes.is_empty():
+		return false
+	var shape = _find_shape(nodes[0])
+	if shape == null:
+		return false
+	for node in nodes:
+		if _find_shape(node) != shape:
+			return false
+	return true
 
 
 func _process(_delta: float) -> void:
@@ -97,14 +113,16 @@ func _paint_at_mouse(camera: Camera3D) -> void:
 func _add_piece(cell: Vector2i) -> void:
 	# A piece's loc is relative to its shape's loc.
 	var local_loc: Vector2i = cell - _shape.loc
+	var is_goal: bool = _brush.scene == GOAL_SCENE
 	for child in _shape.get_children():
-		if (child is Block3D or child is Airlock3D) and child.loc == local_loc:
+		var blocks_cell: bool = (child is Goal3D) if is_goal else (child is Block3D or child is Airlock3D)
+		if blocks_cell and child.loc == local_loc:
 			return
 
 	var piece = _brush.scene.instantiate()
 	piece.name = _brush.name
 	piece.loc = local_loc
-	piece.position = Vector3(cell.x, 0, cell.y) - _shape.global_position
+	piece.position = Vector3(cell.x, _brush.y, cell.y) - _shape.global_position
 	piece.rotation.y = deg_to_rad(_brush.rotation)
 	_shape.add_child(piece, true)
 	piece.owner = EditorInterface.get_edited_scene_root()

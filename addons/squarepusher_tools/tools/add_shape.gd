@@ -12,7 +12,13 @@ const KEY := KEY_S
 
 
 func _handles(object: Object) -> bool:
-	return object is Node3D
+	var nodes := nodes_for(object)
+	if nodes.is_empty():
+		return false
+	for node in nodes:
+		if not node is Node3D:
+			return false
+	return true
 
 
 func _forward_3d_gui_input(camera: Camera3D, event: InputEvent) -> bool:

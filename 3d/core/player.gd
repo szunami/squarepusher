@@ -56,6 +56,10 @@ func _physics_process(delta: float) -> void:
 
 		var hit_immovable = false
 
+		# The first pass checks the cell the player steps into, so anything hit
+		# then is pushed directly by the player. Later passes are indirect.
+		var direct = true
+
 		while found_collision:
 
 			found_collision = false
@@ -66,6 +70,10 @@ func _physics_process(delta: float) -> void:
 					if shape is Immovable:
 						hit_immovable = true
 						print('hit immovable!')
+
+					if shape is PlayerOnlyShape and !direct:
+						hit_immovable = true
+						print('hit player-only shape indirectly!')
 
 					to_update.push_back(shape)
 					for sibling in shape.get_children():
@@ -79,6 +87,8 @@ func _physics_process(delta: float) -> void:
 					continue
 				var shape = airlock.get_parent()
 				if airlock.get_loc() in checking and !(shape in already_hit):
+					if shape is PlayerOnlyShape and !direct:
+						hit_immovable = true
 					to_update.push_back(shape)
 					for sibling in shape.get_children():
 						if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
@@ -86,6 +96,7 @@ func _physics_process(delta: float) -> void:
 					found_collision = true
 					already_hit.push_back(shape)
 			checking = next_checking
+			direct = false
 
 		if !hit_immovable:
 			for shape in to_update:

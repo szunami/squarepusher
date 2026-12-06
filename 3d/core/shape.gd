@@ -15,6 +15,11 @@ class_name ShapeThreeD
 
 var locs: Dictionary[int, Vector2i] = {}
 
+func _ready() -> void:
+	# Outline around the shape's blocks. Internal child: not saved in scenes
+	# and not returned by get_children().
+	add_child(ShapeOutline.new(), false, Node.INTERNAL_MODE_BACK)
+
 func get_loc():
 	return loc
 
