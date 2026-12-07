@@ -6,8 +6,9 @@ extends "res://addons/squarepusher_tools/editor_tool.gd"
 # grid cell under the mouse (y=0 plane). Hold the key and move the mouse to
 # paint every cell you pass over; releasing it ends the stroke. Each stroke is
 # one undo step. Cells that already hold a block or airlock are skipped for
-# block/airlock brushes; the goal brush only skips cells that hold a goal
-# (goals sit on the floor, under where a block ends up).
+# block/airlock brushes; the goal and portal brushes only skip cells that hold
+# a goal or portal respectively (they sit on the floor, under where a block
+# ends up).
 # When a stroke ends, the pieces it added are selected.
 #
 # To add a brush, add an entry to BRUSHES.
@@ -15,6 +16,7 @@ extends "res://addons/squarepusher_tools/editor_tool.gd"
 const BLOCK_SCENE := preload("res://3d/core/block.tscn")
 const AIRLOCK_SCENE := preload("res://3d/core/airlock.tscn")
 const GOAL_SCENE := preload("res://3d/core/goal.tscn")
+const PORTAL_SCENE := preload("res://3d/core/portal.tscn")
 
 # key, shift held, scene, node name, y rotation in degrees, y position.
 const BRUSHES := [
@@ -23,6 +25,8 @@ const BRUSHES := [
 	{"key": KEY_A, "shift": true, "scene": AIRLOCK_SCENE, "name": "Airlock", "rotation": 90.0, "y": 0.0},
 	# Goals sit on the floor, like the hand-placed ones in existing levels.
 	{"key": KEY_G, "shift": false, "scene": GOAL_SCENE, "name": "Goal", "rotation": 0.0, "y": -0.5},
+	# Portals pair up by id (left at scene default; set it in the inspector).
+	{"key": KEY_P, "shift": false, "scene": PORTAL_SCENE, "name": "Portal", "rotation": 0.0, "y": -0.45},
 ]
 
 var _shape: Node = null          # Shape being painted into, null when not painting.
@@ -114,8 +118,15 @@ func _add_piece(cell: Vector2i) -> void:
 	# A piece's loc is relative to its shape's loc.
 	var local_loc: Vector2i = cell - _shape.loc
 	var is_goal: bool = _brush.scene == GOAL_SCENE
+	var is_portal: bool = _brush.scene == PORTAL_SCENE
 	for child in _shape.get_children():
-		var blocks_cell: bool = (child is Goal3D) if is_goal else (child is Block3D or child is Airlock3D)
+		var blocks_cell: bool
+		if is_goal:
+			blocks_cell = child is Goal3D
+		elif is_portal:
+			blocks_cell = child is Portal3D
+		else:
+			blocks_cell = child is Block3D or child is Airlock3D
 		if blocks_cell and child.loc == local_loc:
 			return
 

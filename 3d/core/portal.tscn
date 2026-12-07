@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3d/core/portal.gd" id="1_portal"]
+
+[sub_resource type="TorusMesh" id="TorusMesh_portal"]
+inner_radius = 0.28
+outer_radius = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_portal"]
+resource_local_to_scene = true
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="Portal" type="MeshInstance3D" groups=["portals"]]
+mesh = SubResource("TorusMesh_portal")
+surface_material_override/0 = SubResource("StandardMaterial3D_portal")
+script = ExtResource("1_portal")

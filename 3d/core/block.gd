@@ -12,7 +12,12 @@ class_name Block3D
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	global_position = global_position.move_toward(expand(get_loc(), global_position.y), 0.25)
+	var target = expand(get_loc(), global_position.y)
+	# Jumps (portals, and undoing them) snap instead of sliding across the map.
+	if global_position.distance_to(target) > 1.5:
+		global_position = target
+	else:
+		global_position = global_position.move_toward(target, 0.25)
 
 func get_loc():
 	if get_parent() != null and (get_parent() is ShapeThreeD or get_parent() is Immovable):

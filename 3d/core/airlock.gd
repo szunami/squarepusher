@@ -24,7 +24,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	global_position = global_position.move_toward(expand(get_loc(), global_position.y), 0.25)
+	var target = expand(get_loc(), global_position.y)
+	# Jumps (portals, and undoing them) snap instead of sliding across the map.
+	if global_position.distance_to(target) > 1.5:
+		global_position = target
+	else:
+		global_position = global_position.move_toward(target, 0.25)
 
 	for model in models:
 		model.get_surface_override_material(0).albedo_color = Events.colors[id]
