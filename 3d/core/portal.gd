@@ -117,6 +117,19 @@ func get_loc():
 func set_loc(new_loc: Vector2i):
 	loc = new_loc
 
+# loc before each turn this portal moved on its own (through another portal
+# without the rest of its shape), for undo.
+var locs: Dictionary = {}
+
+func move_loc(new_loc: Vector2i, turn: int):
+	locs[turn] = loc
+	loc = new_loc
+
+func undo(turn: int):
+	if locs.has(turn):
+		loc = locs[turn]
+		locs.erase(turn)
+
 # The other portals sharing this portal's id.
 func partners() -> Array:
 	var result = []

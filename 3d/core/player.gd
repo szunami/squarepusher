@@ -81,9 +81,11 @@ func _physics_process(delta: float) -> void:
 			turn = turn - 1
 			for shape in get_tree().get_nodes_in_group("shapes"):
 				shape.undo(turn)
-			# Blocks that went through a portal on their own.
+			# Blocks and portals that went through a portal on their own.
 			for block in get_tree().get_nodes_in_group("blocks"):
 				block.undo(turn)
+			for portal in get_tree().get_nodes_in_group("portals"):
+				portal.undo(turn)
 
 	if Input.is_action_just_pressed("up"):
 		turn += 1
@@ -109,8 +111,8 @@ func _physics_process(delta: float) -> void:
 			var plan: Variant = plan_move(step[0], step[1])
 			if plan != null:
 				for moved in plan:
-					if moved is Block3D:
-						# A block of a shape going through a portal on its own.
+					if moved is Block3D or moved is Portal3D:
+						# A piece of a shape going through a portal on its own.
 						moved.move_loc(moved.loc + plan[moved], turn - 1)
 					else:
 						moved.set_loc(moved.get_loc() + plan[moved], turn - 1)
@@ -159,8 +161,10 @@ func player_step(move: Vector2i) -> Variant:
 # How a piece at cell moves when pushed in direction dir: [offset, direction
 # it's moving afterwards], or null if it can't. Only differs from [dir, dir]
 # for a piece inside a portal pair.
-func piece_motion(cell: Vector2i, dir: Vector2i) -> Variant:
-	var portal: Portal3D = portal_at(cell)
+# exclude: the piece's own shape (its own portals don't count).
+# moving: shapes already moving this turn; their portals carry the piece along.
+func piece_motion(cell: Vector2i, dir: Vector2i, exclude = null, moving: Dictionary = {}) -> Variant:
+	var portal: Portal3D = portal_at(cell, exclude, moving)
 	if portal == null or dir == portal.mouth_dir():
 		return [dir, dir]
 	if dir == -portal.mouth_dir():
@@ -201,10 +205,10 @@ func plan_move(dest: Vector2i, dir: Vector2i) -> Variant:
 				return null  # The player is inside; it can't be pushed.
 			# In this portal: it's pushed further in, so it comes out of the
 			# partner. In the partner: it's pushed back out of the partner's mouth.
-			var inside: Variant = occupant_at(portal.get_loc())
+			var inside: Variant = occupant_at(portal.get_loc(), portal.get_parent())
 			var push_dir: Vector2i = d
 			if inside == null:
-				inside = occupant_at(partner.get_loc())
+				inside = occupant_at(partner.get_loc(), partner.get_parent())
 				push_dir = partner.mouth_dir()
 			if inside != null and !offsets.has(inside):
 				if !push_shape(inside, push_dir, direct, dest, offsets, queue):
@@ -234,10 +238,21 @@ func push_shape(shape, d: Vector2i, direct: bool, dest: Vector2i, offsets: Dicti
 	offsets[shape] = d
 	for piece in pieces(shape):
 		if piece is Portal3D:
-			if !carry_portal(piece, d, dest, offsets, queue):
+			# A portal can itself be inside another portal pair.
+			var through: Variant = piece_motion(piece.get_loc(), d, shape, offsets)
+			if through == null:
 				return false
+			if through[0] == d:
+				if !carry_portal(piece, d, dest, offsets, queue):
+					return false
+			else:
+				offsets[piece] = through[0] - d
+				var exit_cell: Vector2i = piece.get_loc() + through[0]
+				if exit_cell == dest:
+					return false
+				queue.push_back([exit_cell, through[1], false])
 			continue
-		var motion: Variant = piece_motion(piece.get_loc(), d)
+		var motion: Variant = piece_motion(piece.get_loc(), d, shape, offsets)
 		if motion == null:
 			return false
 		if motion[0] != d:
@@ -258,7 +273,8 @@ func push_shape(shape, d: Vector2i, direct: bool, dest: Vector2i, offsets: Dicti
 #   pushed out of the partner's mouth.
 # - Back first: it pushes what's ahead, and whatever was inside stays put,
 #   left in front of the mouth.
-# - Side first: it pushes what's ahead and carries whatever is inside along.
+# - Side first: it pushes what's ahead and carries whatever is inside along,
+#   pushing the whole shape that belongs to.
 # A block inside that moves without its shape gets its own entry in offsets.
 # Returns false if that blocks the whole move.
 func carry_portal(portal: Portal3D, d: Vector2i, dest: Vector2i, offsets: Dictionary, queue: Array) -> bool:
@@ -302,7 +318,9 @@ func carry_portal(portal: Portal3D, d: Vector2i, dest: Vector2i, offsets: Dictio
 	else:
 		queue.push_back([ahead, d, false])
 		if inside != null:
-			offsets[inside] = d
+			# Carried along: the whole shape the block belongs to moves too.
+			if !push_shape(inside.get_parent(), d, false, dest, offsets, queue):
+				return false
 	return true
 
 # The block in cell, or null.
@@ -320,23 +338,35 @@ func pieces(shape) -> Array:
 			result.push_back(piece)
 	return result
 
-# The shape owning the block or locked airlock in cell, or null. Ignores
-# portals (a block can be inside one).
-func occupant_at(cell: Vector2i) -> Variant:
+# The shape owning the block or locked airlock in cell, or null. With host
+# (the shape of a portal at cell), portals of other shapes count too: what's
+# inside that portal. Otherwise portals are ignored.
+func occupant_at(cell: Vector2i, host = null) -> Variant:
 	for block in get_tree().get_nodes_in_group("blocks"):
 		if block.get_loc() == cell:
 			return block.get_parent()
 	for airlock in get_tree().get_nodes_in_group("airlocks"):
 		if airlock.locked and airlock.get_loc() == cell:
 			return airlock.get_parent()
+	if host != null:
+		for portal in get_tree().get_nodes_in_group("portals"):
+			if portal.get_loc() == cell and portal.get_parent() != host:
+				return portal.get_parent()
 	return null
 
-# The portal at cell, or null.
-func portal_at(cell: Vector2i) -> Portal3D:
+# The portal at cell, or null, ignoring portals of exclude and of shapes in moving. If a portal is
+# inside another one there are two; the one whose shape has more pieces is
+# taken to be the outer one.
+func portal_at(cell: Vector2i, exclude = null, moving: Dictionary = {}) -> Portal3D:
+	var found: Portal3D = null
+	var found_size := -1
 	for portal in get_tree().get_nodes_in_group("portals"):
-		if portal.get_loc() == cell:
-			return portal
-	return null
+		if portal.get_loc() == cell and portal.get_parent() != exclude and !moving.has(portal.get_parent()):
+			var size: int = portal.get_parent().get_child_count()
+			if size > found_size:
+				found = portal
+				found_size = size
+	return found
 
 # The portal paired with portal (same id), or null.
 func partner_of(portal: Portal3D) -> Portal3D:
