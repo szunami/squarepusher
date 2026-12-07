@@ -9,6 +9,7 @@ class_name Portal3D
 # mouth is spat straight out of the paired portal's mouth, moving the way that
 # mouth faces, and pushes whatever is there. Nothing ever sits on a portal.
 # The three walls show the solid sides. See player.gd.
+# Something inside a portal is drawn half in each: see _update_ghost.
 # The id is a pairing colour, like an airlock's id, separate from shape ids.
 
 @export var move_by_amount = Vector2i.ZERO:
@@ -29,21 +30,60 @@ const MOUTH_DIRS = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 var _walls: Array[MeshInstance3D] = []
 var _wall_material: StandardMaterial3D
 var _walls_for := -1  # Mouth the walls were last laid out for.
+var _ring: MeshInstance3D
+var _ring_material: StandardMaterial3D
 
-# See-through copy of a block or the player inside the pair via the partner
-# portal, shown on this portal so it appears half in each side.
-var _ghost: MeshInstance3D
-var _ghost_material: StandardMaterial3D
+# Portal effect: whatever is in this portal (a block or the player) is cut
+# off at the portal's middle, keeping only the half on the mouth side, and the
+# cut-off half is drawn coming out of the partner portal (the "ghost").
+const CLIP_SHADER_CODE := """
+shader_type spatial;
+render_mode cull_disabled;
+uniform vec4 albedo : source_color = vec4(1.0);
+uniform vec3 clip_point;
+uniform vec3 clip_normal;
+varying vec3 world_pos;
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+void fragment() {
+	if (dot(world_pos - clip_point, clip_normal) < 0.0) {
+		discard;
+	}
+	ALBEDO = albedo.rgb;
+}
+"""
+static var _clip_shader: Shader
+
+var _guest: MeshInstance3D = null        # What's in this portal now.
+var _guest_material: ShaderMaterial      # Cuts the guest at the middle.
+var _ghost: MeshInstance3D               # The partner's guest, coming out of here.
+var _ghost_material: ShaderMaterial
 
 func _ready() -> void:
-	_ghost_material = StandardMaterial3D.new()
-	_ghost_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	if _clip_shader == null:
+		_clip_shader = Shader.new()
+		_clip_shader.code = CLIP_SHADER_CODE
+	_guest_material = ShaderMaterial.new()
+	_guest_material.shader = _clip_shader
+	_ghost_material = ShaderMaterial.new()
+	_ghost_material.shader = _clip_shader
 	_ghost = MeshInstance3D.new()
 	_ghost.top_level = true
 	_ghost.material_override = _ghost_material
-	_ghost.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_ghost.visible = false
 	add_child(_ghost, false, Node.INTERNAL_MODE_BACK)
+
+	# Standing ring whose hole looks out of the mouth. The portal node's own
+	# torus (from the scene) lies flat, so it's made invisible instead.
+	_ring_material = StandardMaterial3D.new()
+	_ring = MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.26
+	torus.outer_radius = 0.4
+	_ring.mesh = torus
+	_ring.material_override = _ring_material
+	add_child(_ring, false, Node.INTERNAL_MODE_BACK)
 
 	_wall_material = StandardMaterial3D.new()
 	for i in 3:
@@ -63,6 +103,10 @@ func _layout_walls() -> void:
 		_walls[i].position = Vector3(n.x * 0.46, 0.45, n.y * 0.46)
 		var mesh: BoxMesh = _walls[i].mesh
 		mesh.size = Vector3(0.08, 1.0, 0.92) if n.x != 0 else Vector3(0.92, 1.0, 0.08)
+	# Turn the ring's hole (its y axis) to point out of the mouth, standing in
+	# the middle of the cell.
+	var out := Vector3(d.x, 0, d.y)
+	_ring.transform = Transform3D(Basis(Vector3.UP.cross(out).normalized(), PI / 2), Vector3(0, 0.45, 0))
 	_walls_for = mouth
 
 # Unit grid direction pointing out of the mouth.
@@ -73,7 +117,14 @@ func mouth_dir() -> Vector2i:
 func _physics_process(delta: float) -> void:
 	global_position = global_position.move_toward(expand(get_loc(), global_position.y), 0.25)
 
-	get_surface_override_material(0).albedo_color = Events.colors[id]
+	# Hide the scene's flat torus (see _ready); the standing ring replaces it.
+	var own = get_surface_override_material(0)
+	if own is BaseMaterial3D:
+		own.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		own.albedo_color = Color(0, 0, 0, 0)
+	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	if _ring_material != null:
+		_ring_material.albedo_color = Events.colors[id]
 
 	if !_walls.is_empty():
 		_wall_material.albedo_color = Events.colors[id]
@@ -82,31 +133,73 @@ func _physics_process(delta: float) -> void:
 
 	_update_ghost()
 
+# The block or player whose drawn position is inside this portal (less than a
+# cell from its middle, so also while sliding in or out through the mouth),
+# or null. Something just behind or beside the portal (e.g. pushing it, both
+# sliding) isn't inside, even if the slide brings it close for a moment.
+func find_guest() -> MeshInstance3D:
+	var here := Vector2(global_position.x, global_position.z)
+	var n := Vector2(mouth_dir().x, mouth_dir().y)
+	for node in get_tree().get_nodes_in_group("blocks") + get_tree().get_nodes_in_group("player"):
+		if node is MeshInstance3D and node.get_parent() != get_parent() and node.is_visible_in_tree():
+			var rel := Vector2(node.global_position.x, node.global_position.z) - here
+			if rel.length() < 0.99 and rel.dot(n) >= -0.3 and absf(rel.dot(Vector2(n.y, -n.x))) < 0.3:
+				return node
+	return null
+
+func _base_color(node: MeshInstance3D) -> Color:
+	var material = node.get_surface_override_material(0)
+	if material == null and node.mesh != null:
+		material = node.mesh.surface_get_material(0)
+	if material is BaseMaterial3D:
+		return material.albedo_color
+	return Color.WHITE
+
 func _update_ghost() -> void:
 	if _ghost == null:
 		return
-	# A block or the player inside the pair through a partner portal.
+	var n := Vector3(mouth_dir().x, 0, mouth_dir().y)
+
+	# Cut what's in this portal at the middle, keeping the mouth side. Not in
+	# the editor: material_override would get saved into the scene.
+	var guest: MeshInstance3D = null if Engine.is_editor_hint() else find_guest()
+	if guest != _guest:
+		if is_instance_valid(_guest) and _guest.material_override == _guest_material:
+			_guest.material_override = null
+		_guest = guest
+	if _guest != null:
+		_guest_material.set_shader_parameter("albedo", _base_color(_guest))
+		_guest_material.set_shader_parameter("clip_point", global_position)
+		_guest_material.set_shader_parameter("clip_normal", n)
+		_guest.material_override = _guest_material
+
+	# Draw the partner's guest coming out of this portal's mouth: its place
+	# relative to the partner, turned so going into the partner's mouth means
+	# coming out of this one.
 	var shown: MeshInstance3D = null
-	for partner in partners():
-		for node in get_tree().get_nodes_in_group("blocks") + get_tree().get_nodes_in_group("player"):
-			if node is MeshInstance3D and node.get_loc() == partner.get_loc():
-				shown = node
-				break
+	var partner: Portal3D = null
+	for p in partners():
+		shown = p.find_guest()
 		if shown != null:
+			partner = p
 			break
 	if shown == null:
 		_ghost.visible = false
 		return
-	_ghost.visible = true
+	var into_partner := Vector2(-partner.mouth_dir().x, -partner.mouth_dir().y)
+	var out_here := Vector2(mouth_dir().x, mouth_dir().y)
+	var turn_2d := into_partner.angle_to(out_here)
+	var rel := shown.global_position - partner.global_position
+	var rel_2d := Vector2(rel.x, rel.z).rotated(turn_2d)
+	# A turn of a in the x/z plane is a turn of -a around the y axis.
+	var ghost_basis := Basis(Vector3.UP, -turn_2d) * shown.global_transform.basis
+	var ghost_pos := Vector3(global_position.x + rel_2d.x, shown.global_position.y, global_position.z + rel_2d.y)
+	_ghost.global_transform = Transform3D(ghost_basis, ghost_pos)
 	_ghost.mesh = shown.mesh
-	var color := Color.WHITE
-	var material = shown.get_active_material(0)
-	if material is BaseMaterial3D:
-		color = material.albedo_color
-	color.a = 0.45
-	_ghost_material.albedo_color = color
-	var cell = get_loc()
-	_ghost.global_position = Vector3(cell.x, shown.global_position.y, cell.y)
+	_ghost_material.set_shader_parameter("albedo", _base_color(shown))
+	_ghost_material.set_shader_parameter("clip_point", global_position)
+	_ghost_material.set_shader_parameter("clip_normal", n)
+	_ghost.visible = true
 
 func get_loc():
 	if get_parent() != null and (get_parent() is ShapeThreeD or get_parent() is Immovable):
