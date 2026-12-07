@@ -35,7 +35,15 @@ func _process(delta: float) -> void:
 		return
 	# Exponential smoothing: same feel at any frame rate.
 	var weight = 1.0 - exp(-camera_follow_speed * delta)
-	camera.global_position = camera.global_position.lerp(global_position + camera_offset, weight)
+	var focus = global_position
+	# Inside a portal pair: aim halfway between the player and its preview on
+	# the paired portal.
+	var here: Portal3D = portal_at(loc)
+	if here != null:
+		var partner: Portal3D = partner_of(here)
+		if partner != null:
+			focus = (global_position + expand(partner.get_loc(), global_position.y)) / 2.0
+	camera.global_position = camera.global_position.lerp(focus + camera_offset, weight)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -77,27 +85,13 @@ func _physics_process(delta: float) -> void:
 
 
 	if move != Vector2i.ZERO:
-		# Standing on a portal, the player steps out of the paired portal, pushing
-		# whatever is there. If that's blocked, they move normally from here.
-		var dest = loc + move
-		var plan = null
-		for portal in get_tree().get_nodes_in_group("portals"):
-			if portal.get_loc() != loc:
-				continue
-			for partner in portal.partners():
-				plan = try_move(partner.get_loc() + move, move)
-				if plan != null:
-					dest = partner.get_loc() + move
-					break
+		var step: Variant = player_step(move)
+		if step != null:
+			var plan: Variant = plan_move(step[0], step[1])
 			if plan != null:
-				break
-		if plan == null:
-			dest = loc + move
-			plan = try_move(dest, move)
-		if plan != null:
-			for shape in plan:
-				shape.set_loc(shape.get_loc() + plan[shape], turn - 1)
-			set_loc(dest)
+				for shape in plan:
+					shape.set_loc(shape.get_loc() + plan[shape], turn - 1)
+				set_loc(step[0])
 
 	for lava in get_tree().get_nodes_in_group("lava"):
 		if lava.get_loc() == loc:
@@ -118,157 +112,148 @@ func _physics_process(delta: float) -> void:
 	# if all_done:
 	# 	print("done")
 
-# Works out the player moving into cell dest in direction move (usually
-# dest = loc + move; through a portal it's the exit cell). Returns the shapes to
-# move and their offsets, or null if the push is blocked.
-# A shape on a portal tries jumping through first; if that push gets blocked,
-# it's retried without that jump (pushed normally), one shape at a time.
-func try_move(dest: Vector2i, move: Vector2i):
-	var no_jump = []
-	while true:
-		var result = plan_move(dest, move, no_jump)
-		if result.ok:
-			return result.offsets
-		var retry = null
-		for shape in result.jumped:
-			if !(shape in no_jump):
-				retry = shape
-		if retry == null:
-			return null
-		no_jump.push_back(retry)
-	return null
+# Portals act like blocks of their shape from their back and sides: moving
+# into one pushes its shape (so a portal in an Immovable is a wall). Their
+# mouth side (Portal3D.mouth_dir(), pointing out of the mouth) is open:
+# - Moving into an empty pair's mouth stops you inside the pair, half in each
+#   side. (Logically you're at the portal you entered.)
+# - Moving into a mouth while the pair holds something pushes that out of the
+#   other end: out of the partner's mouth if it's in the portal you entered,
+#   out of this portal's mouth if it's in the partner.
+# - From inside you can only leave through a mouth: pushed further in (against
+#   the entered portal's mouth direction) you come out of the partner's mouth;
+#   pushed back the way you came you come out of the entered portal's mouth.
+#   Any other direction is blocked.
 
-# One attempt for try_move. Shapes in no_jump don't jump through portals.
-# Returns {ok, offsets: shape -> offset, jumped: shapes that jumped}.
-func plan_move(dest: Vector2i, move: Vector2i, no_jump: Array) -> Dictionary:
-	var found_collision = true
-	var checking = [dest]
-	# Cells something actually moves into (checking also gets partner-portal
-	# cells added, see below).
-	var entered = [dest]
-	var next_checking = []
-	var already_hit = []
-
-	var to_update = []
-
-	var hit_immovable = false
-
-	# Shapes that jump through a portal instead of moving by `move`,
-	# mapped to their offset, and the cells they land on.
-	var jumps = {}
-	var jumped = []
-	var reserved = []
-
-	# The first pass checks the cell the player steps into, so anything hit
-	# then is pushed directly by the player. Later passes are indirect.
-	var direct = true
-
-	while found_collision:
-
-		found_collision = false
-		for block in get_tree().get_nodes_in_group("blocks"):
-			var shape = block.get_parent()
-			if block.get_loc() in checking and !(shape in already_hit):
-
-				if shape is Immovable:
-					hit_immovable = true
-					print('hit immovable!')
-
-				if shape is PlayerOnlyShape and !direct:
-					hit_immovable = true
-					print('hit player-only shape indirectly!')
-
-				to_update.push_back(shape)
-				found_collision = true
-				already_hit.push_back(shape)
-				# A shape jumping through a portal pushes whatever is where it lands.
-				# Only when it's hit on its own portal: a shape hit because something
-				# entered the paired portal is pushed out of its own side, like normal.
-				var step = move
-				if !(shape in no_jump) and block.get_loc() in entered:
-					var jump = portal_jump(shape, move, dest, reserved)
-					if jump != null:
-						jumps[shape] = jump
-						jumped.push_back(shape)
-						step = jump
-				for sibling in shape.get_children():
-					if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
-						next_checking.push_back(sibling.get_loc() + step)
-						entered.push_back(sibling.get_loc() + step)
-
-		for airlock in get_tree().get_nodes_in_group("airlocks"):
-			if !airlock.locked:
-				continue
-			var shape = airlock.get_parent()
-			if airlock.get_loc() in checking and !(shape in already_hit):
-				if shape is PlayerOnlyShape and !direct:
-					hit_immovable = true
-				to_update.push_back(shape)
-				found_collision = true
-				already_hit.push_back(shape)
-				# A shape jumping through a portal pushes whatever is where it lands.
-				# Only when it's hit on its own portal: a shape hit because something
-				# entered the paired portal is pushed out of its own side, like normal.
-				var step = move
-				if !(shape in no_jump) and airlock.get_loc() in entered:
-					var jump = portal_jump(shape, move, dest, reserved)
-					if jump != null:
-						jumps[shape] = jump
-						jumped.push_back(shape)
-						step = jump
-				for sibling in shape.get_children():
-					if sibling is Block3D or (sibling is Airlock3D and sibling.locked):
-						next_checking.push_back(sibling.get_loc() + step)
-						entered.push_back(sibling.get_loc() + step)
-		checking = next_checking
-		direct = false
-
-		# Portals: a block pushed into a portal's cell also pushes whatever
-		# is in each paired portal's cell (same id), in the same direction.
-		# Only cells blocks are pushed into count, not the player's own step.
-		var through_portals = []
-		for portal in get_tree().get_nodes_in_group("portals"):
-			if portal.get_loc() in checking:
-				for partner in portal.partners():
-					var partner_loc = partner.get_loc()
-					if !(partner_loc in checking) and !(partner_loc in through_portals):
-						through_portals.push_back(partner_loc)
-		if !through_portals.is_empty():
-			checking.append_array(through_portals)
-			found_collision = true
-
-	var offsets = {}
-	for shape in to_update:
-		offsets[shape] = jumps.get(shape, move)
-	return {"ok": !hit_immovable, "offsets": offsets, "jumped": jumped}
-
-# A shape with a block standing on a portal, when pushed, comes out of the
-# paired portal instead: each piece lands at (partner + move) relative to the
-# portal it was on, pushing whatever is there. Returns that offset, or null when
-# the shape isn't on a portal (or would land on the player or another jumper).
-func portal_jump(shape, move: Vector2i, player_dest: Vector2i, reserved: Array):
-	if shape is Immovable:
+# Where the player ends up stepping in direction move: [cell, direction it's
+# moving when it gets there], or null if it can't move that way.
+func player_step(move: Vector2i) -> Variant:
+	var motion: Variant = piece_motion(loc, move)
+	if motion == null:
 		return null
-	for block in shape.get_children():
-		if !(block is Block3D):
-			continue
-		for portal in get_tree().get_nodes_in_group("portals"):
-			if portal.get_loc() != block.get_loc():
-				continue
-			for partner in portal.partners():
-				var offset = partner.get_loc() - portal.get_loc() + move
-				var cells = []
-				var fits = true
-				for piece in shape.get_children():
-					if piece is Block3D or (piece is Airlock3D and piece.locked):
-						var cell = piece.get_loc() + offset
-						if cell == player_dest or cell in reserved:
-							fits = false
-						cells.push_back(cell)
-				if fits:
-					reserved.append_array(cells)
-					return offset
+	return [loc + motion[0], motion[1]]
+
+# How a piece at cell moves when pushed in direction dir: [offset, direction
+# it's moving afterwards], or null if it can't. Only differs from [dir, dir]
+# for a piece inside a portal pair.
+func piece_motion(cell: Vector2i, dir: Vector2i) -> Variant:
+	var portal: Portal3D = portal_at(cell)
+	if portal == null or dir == portal.mouth_dir():
+		return [dir, dir]
+	if dir == -portal.mouth_dir():
+		var partner: Portal3D = partner_of(portal)
+		if partner == null:
+			return null
+		var out: Vector2i = partner.mouth_dir()
+		return [partner.get_loc() + out - cell, out]
 	return null
+
+# Works out the player moving into cell dest going direction dir. Returns
+# shape -> offset for every shape that moves, or null if the push is blocked.
+func plan_move(dest: Vector2i, dir: Vector2i) -> Variant:
+	# Each entry is [cell, direction, direct]: something is moving into cell
+	# going that direction. The first is the player's own step, so whatever it
+	# hits is pushed directly by the player; everything after is indirect.
+	var queue = [[dest, dir, true]]
+	var offsets = {}
+	var i = 0
+	while i < queue.size():
+		var cell: Vector2i = queue[i][0]
+		var d: Vector2i = queue[i][1]
+		var direct: bool = queue[i][2]
+		i += 1
+
+		var portal: Portal3D = portal_at(cell)
+		if portal != null and !offsets.has(portal.get_parent()):
+			if d != -portal.mouth_dir():
+				# Back or side: the portal is a block of its shape.
+				if !push_shape(portal.get_parent(), [d, d], direct, dest, offsets, queue):
+					return null
+				continue
+			# Into the mouth: whatever is inside the pair is pushed out the other end.
+			var partner: Portal3D = partner_of(portal)
+			if partner == null:
+				return null
+			if loc == portal.get_loc() or loc == partner.get_loc():
+				return null  # The player is inside; it can't be pushed.
+			var inside: Variant = occupant_at(portal.get_loc())
+			var exit_motion: Array = [partner.get_loc() + partner.mouth_dir() - portal.get_loc(), partner.mouth_dir()]
+			if inside == null:
+				inside = occupant_at(partner.get_loc())
+				exit_motion = [portal.mouth_dir(), portal.mouth_dir()]
+			if inside != null and !offsets.has(inside):
+				if !push_shape(inside, exit_motion, direct, dest, offsets, queue):
+					return null
+			continue
+
+		var shape: Variant = occupant_at(cell)
+		if shape == null or offsets.has(shape):
+			continue
+		# A shape with a piece inside a portal pair can only leave through a mouth.
+		var motion: Variant = [d, d]
+		for piece in pieces(shape):
+			if piece is Portal3D:
+				continue
+			var m: Variant = piece_motion(piece.get_loc(), d)
+			if m == null:
+				return null
+			if m[0] != d:
+				motion = m
+				break
+		if !push_shape(shape, motion, direct, dest, offsets, queue):
+			return null
+	return offsets
+
+# Moves shape by motion[0] (then moving in direction motion[1]) and queues
+# pushes for its pieces. Returns false if that blocks the whole move.
+func push_shape(shape, motion: Array, direct: bool, dest: Vector2i, offsets: Dictionary, queue: Array) -> bool:
+	if !(shape is ShapeThreeD):
+		print('hit immovable!')
+		return false
+	if shape is PlayerOnlyShape and !direct:
+		print('hit player-only shape indirectly!')
+		return false
+	var offset: Vector2i = motion[0]
+	offsets[shape] = offset
+	for piece in pieces(shape):
+		var target: Vector2i = piece.get_loc() + offset
+		if target == dest:
+			return false  # Would land where the player is stepping.
+		queue.push_back([target, motion[1], false])
+	return true
+
+# The pieces of a shape that take up a cell.
+func pieces(shape) -> Array:
+	var result = []
+	for piece in shape.get_children():
+		if piece is Block3D or piece is Portal3D or (piece is Airlock3D and piece.locked):
+			result.push_back(piece)
+	return result
+
+# The shape owning the block or locked airlock in cell, or null. Ignores
+# portals (a block can be inside one).
+func occupant_at(cell: Vector2i) -> Variant:
+	for block in get_tree().get_nodes_in_group("blocks"):
+		if block.get_loc() == cell:
+			return block.get_parent()
+	for airlock in get_tree().get_nodes_in_group("airlocks"):
+		if airlock.locked and airlock.get_loc() == cell:
+			return airlock.get_parent()
+	return null
+
+# The portal at cell, or null.
+func portal_at(cell: Vector2i) -> Portal3D:
+	for portal in get_tree().get_nodes_in_group("portals"):
+		if portal.get_loc() == cell:
+			return portal
+	return null
+
+# The portal paired with portal (same id), or null.
+func partner_of(portal: Portal3D) -> Portal3D:
+	var partners: Array = portal.partners()
+	if partners.is_empty():
+		return null
+	return partners[0]
 
 func get_loc():
 	return loc

@@ -6,9 +6,8 @@ extends "res://addons/squarepusher_tools/editor_tool.gd"
 # grid cell under the mouse (y=0 plane). Hold the key and move the mouse to
 # paint every cell you pass over; releasing it ends the stroke. Each stroke is
 # one undo step. Cells that already hold a block or airlock are skipped for
-# block/airlock brushes; the goal and portal brushes only skip cells that hold
-# a goal or portal respectively (they sit on the floor, under where a block
-# ends up).
+# block/airlock/portal brushes; the goal brush only skips cells that hold a
+# goal (goals sit on the floor, under where a block ends up).
 # When a stroke ends, the pieces it added are selected.
 #
 # To add a brush, add an entry to BRUSHES.
@@ -118,15 +117,13 @@ func _add_piece(cell: Vector2i) -> void:
 	# A piece's loc is relative to its shape's loc.
 	var local_loc: Vector2i = cell - _shape.loc
 	var is_goal: bool = _brush.scene == GOAL_SCENE
-	var is_portal: bool = _brush.scene == PORTAL_SCENE
 	for child in _shape.get_children():
 		var blocks_cell: bool
 		if is_goal:
 			blocks_cell = child is Goal3D
-		elif is_portal:
-			blocks_cell = child is Portal3D
 		else:
-			blocks_cell = child is Block3D or child is Airlock3D
+			# Portals take up a cell like blocks and airlocks do.
+			blocks_cell = child is Block3D or child is Airlock3D or child is Portal3D
 		if blocks_cell and child.loc == local_loc:
 			return
 
