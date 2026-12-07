@@ -8,6 +8,9 @@ var locs: Dictionary[int, Vector2i] = {}
 
 var turn = 0
 
+# Moves made this run (U/D/L/R, undone moves removed). Press P to print (dev).
+var move_log := ""
+
 # How quickly the camera catches up to the player. Higher is snappier.
 @export var camera_follow_speed: float = 8.0
 
@@ -29,6 +32,14 @@ func _ready() -> void:
 		camera_offset = camera.position
 		camera.top_level = true
 		camera.global_position = expand(loc, global_position.y) + camera_offset
+
+# Dev shortcut: P prints the moves made so far, e.g. LLLRRUD.
+func _unhandled_input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
+	var key := event as InputEventKey
+	if key != null and key.pressed and not key.echo and key.keycode == KEY_P:
+		print("moves: ", move_log)
 
 func _process(delta: float) -> void:
 	if camera == null:
@@ -65,23 +76,31 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("undo"):
 		if turn > 0:
+			move_log = move_log.substr(0, move_log.length() - 1)
 			undo(turn)
 			turn = turn - 1
 			for shape in get_tree().get_nodes_in_group("shapes"):
 				shape.undo(turn)
+			# Blocks that went through a portal on their own.
+			for block in get_tree().get_nodes_in_group("blocks"):
+				block.undo(turn)
 
 	if Input.is_action_just_pressed("up"):
 		turn += 1
 		move += Vector2i.UP
+		move_log += "U"
 	elif Input.is_action_just_pressed("left"):
 		turn += 1
 		move += Vector2i.LEFT
+		move_log += "L"
 	elif Input.is_action_just_pressed("down"):
 		turn += 1
 		move += Vector2i.DOWN
+		move_log += "D"
 	elif Input.is_action_just_pressed("right"):
 		turn += 1
 		move += Vector2i.RIGHT
+		move_log += "R"
 
 
 	if move != Vector2i.ZERO:
@@ -89,8 +108,12 @@ func _physics_process(delta: float) -> void:
 		if step != null:
 			var plan: Variant = plan_move(step[0], step[1])
 			if plan != null:
-				for shape in plan:
-					shape.set_loc(shape.get_loc() + plan[shape], turn - 1)
+				for moved in plan:
+					if moved is Block3D:
+						# A block of a shape going through a portal on its own.
+						moved.move_loc(moved.loc + plan[moved], turn - 1)
+					else:
+						moved.set_loc(moved.get_loc() + plan[moved], turn - 1)
 				set_loc(step[0])
 
 	for lava in get_tree().get_nodes_in_group("lava"):
@@ -167,7 +190,7 @@ func plan_move(dest: Vector2i, dir: Vector2i) -> Variant:
 		if portal != null and !offsets.has(portal.get_parent()):
 			if d != -portal.mouth_dir():
 				# Back or side: the portal is a block of its shape.
-				if !push_shape(portal.get_parent(), [d, d], direct, dest, offsets, queue):
+				if !push_shape(portal.get_parent(), d, direct, dest, offsets, queue):
 					return null
 				continue
 			# Into the mouth: whatever is inside the pair is pushed out the other end.
@@ -176,51 +199,118 @@ func plan_move(dest: Vector2i, dir: Vector2i) -> Variant:
 				return null
 			if loc == portal.get_loc() or loc == partner.get_loc():
 				return null  # The player is inside; it can't be pushed.
+			# In this portal: it's pushed further in, so it comes out of the
+			# partner. In the partner: it's pushed back out of the partner's mouth.
 			var inside: Variant = occupant_at(portal.get_loc())
-			var exit_motion: Array = [partner.get_loc() + partner.mouth_dir() - portal.get_loc(), partner.mouth_dir()]
+			var push_dir: Vector2i = d
 			if inside == null:
 				inside = occupant_at(partner.get_loc())
-				exit_motion = [portal.mouth_dir(), portal.mouth_dir()]
+				push_dir = partner.mouth_dir()
 			if inside != null and !offsets.has(inside):
-				if !push_shape(inside, exit_motion, direct, dest, offsets, queue):
+				if !push_shape(inside, push_dir, direct, dest, offsets, queue):
 					return null
 			continue
 
 		var shape: Variant = occupant_at(cell)
 		if shape == null or offsets.has(shape):
 			continue
-		# A shape with a piece inside a portal pair can only leave through a mouth.
-		var motion: Variant = [d, d]
-		for piece in pieces(shape):
-			if piece is Portal3D:
-				continue
-			var m: Variant = piece_motion(piece.get_loc(), d)
-			if m == null:
-				return null
-			if m[0] != d:
-				motion = m
-				break
-		if !push_shape(shape, motion, direct, dest, offsets, queue):
+		if !push_shape(shape, d, direct, dest, offsets, queue):
 			return null
 	return offsets
 
-# Moves shape by motion[0] (then moving in direction motion[1]) and queues
-# pushes for its pieces. Returns false if that blocks the whole move.
-func push_shape(shape, motion: Array, direct: bool, dest: Vector2i, offsets: Dictionary, queue: Array) -> bool:
+# Pushes shape in direction d and queues pushes for where its pieces land.
+# The shape moves by d, except that a block inside a portal pair, pushed
+# further in, comes out of the partner's mouth on its own: it gets an entry
+# of its own in offsets (its extra offset on top of the shape's). A piece
+# inside a portal pair pushed sideways blocks the move.
+# Returns false if that blocks the whole move.
+func push_shape(shape, d: Vector2i, direct: bool, dest: Vector2i, offsets: Dictionary, queue: Array) -> bool:
 	if !(shape is ShapeThreeD):
 		print('hit immovable!')
 		return false
 	if shape is PlayerOnlyShape and !direct:
 		print('hit player-only shape indirectly!')
 		return false
-	var offset: Vector2i = motion[0]
-	offsets[shape] = offset
+	offsets[shape] = d
 	for piece in pieces(shape):
-		var target: Vector2i = piece.get_loc() + offset
+		if piece is Portal3D:
+			if !carry_portal(piece, d, dest, offsets, queue):
+				return false
+			continue
+		var motion: Variant = piece_motion(piece.get_loc(), d)
+		if motion == null:
+			return false
+		if motion[0] != d:
+			if !(piece is Block3D):
+				return false
+			offsets[piece] = motion[0] - d
+		var target: Vector2i = piece.get_loc() + motion[0]
 		if target == dest:
 			return false  # Would land where the player is stepping.
 		queue.push_back([target, motion[1], false])
 	return true
+
+# A portal moving by d with its shape. Seen from the portal, everything else
+# moves the other way, so:
+# - Mouth first: whatever is just ahead goes into the portal (it stays put and
+#   ends up inside). Whatever was already inside comes out of the partner's
+#   mouth. If something goes in while the partner holds something, that's
+#   pushed out of the partner's mouth.
+# - Back first: it pushes what's ahead, and whatever was inside stays put,
+#   left in front of the mouth.
+# - Side first: it pushes what's ahead and carries whatever is inside along.
+# A block inside that moves without its shape gets its own entry in offsets.
+# Returns false if that blocks the whole move.
+func carry_portal(portal: Portal3D, d: Vector2i, dest: Vector2i, offsets: Dictionary, queue: Array) -> bool:
+	var cell: Vector2i = portal.get_loc()
+	var ahead: Vector2i = cell + d
+	if ahead == dest:
+		return false  # Would land where the player is stepping.
+	var n: Vector2i = portal.mouth_dir()
+	var inside: Block3D = block_at(cell)
+	if inside != null and offsets.has(inside.get_parent()):
+		inside = null  # Already moving with its own shape.
+	var partner: Portal3D = partner_of(portal)
+
+	if d == n:
+		var ahead_shape: Variant = occupant_at(ahead)
+		var swallow: bool = ahead_shape != null and !offsets.has(ahead_shape)
+		if swallow and !(ahead_shape is ShapeThreeD):
+			return false
+		if inside != null or swallow:
+			if partner == null or loc == partner.get_loc():
+				return false
+		if inside != null:
+			# Out of the partner's mouth (where the partner will be after this move).
+			var partner_cell: Vector2i = partner.get_loc()
+			if offsets.has(partner.get_parent()):
+				partner_cell += d
+			var exit_cell: Vector2i = partner_cell + partner.mouth_dir()
+			if exit_cell == dest:
+				return false
+			offsets[inside] = exit_cell - inside.get_loc()
+			queue.push_back([exit_cell, partner.mouth_dir(), false])
+		elif swallow:
+			var partner_shape: Variant = occupant_at(partner.get_loc())
+			if partner_shape != null and !offsets.has(partner_shape):
+				if !push_shape(partner_shape, partner.mouth_dir(), false, dest, offsets, queue):
+					return false
+		if !swallow:
+			queue.push_back([ahead, d, false])
+	elif d == -n:
+		queue.push_back([ahead, d, false])
+	else:
+		queue.push_back([ahead, d, false])
+		if inside != null:
+			offsets[inside] = d
+	return true
+
+# The block in cell, or null.
+func block_at(cell: Vector2i) -> Block3D:
+	for block in get_tree().get_nodes_in_group("blocks"):
+		if block.get_loc() == cell:
+			return block
+	return null
 
 # The pieces of a shape that take up a cell.
 func pieces(shape) -> Array:

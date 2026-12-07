@@ -28,6 +28,19 @@ func get_loc():
 func set_loc(new_loc: Vector2i):
 	loc = new_loc
 
+# loc before each turn this block moved on its own (through a portal without
+# the rest of its shape), for undo.
+var locs: Dictionary = {}
+
+func move_loc(new_loc: Vector2i, turn: int):
+	locs[turn] = loc
+	loc = new_loc
+
+func undo(turn: int):
+	if locs.has(turn):
+		loc = locs[turn]
+		locs.erase(turn)
+
 func expand(v: Vector2i, y: float) -> Vector3:
 	return Vector3(v.x, y, v.y)
 
