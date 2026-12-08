@@ -34,18 +34,7 @@ func _physics_process(delta: float) -> void:
 	for model in models:
 		model.get_surface_override_material(0).albedo_color = Events.colors[id]
 
-	var any_close = false
-	for airlock in get_tree().get_nodes_in_group("airlocks"):
-
-		var dir = Vector2.UP.rotated(rotation.y)
-		dir = Vector2i(roundi(dir.x), roundi(dir.y))
-
-		var airlock_dir = Vector2.UP.rotated(airlock.rotation.y)
-		airlock_dir = Vector2i(roundi(airlock_dir.x), roundi(airlock_dir.y))
-
-		if (airlock.get_loc() == get_loc() + dir or airlock.get_loc() == get_loc() - dir) and (airlock.get_loc() == get_loc() + airlock_dir or airlock.get_loc() == get_loc() - airlock_dir) and airlock.id == id:
-			any_close = true
-	locked = !any_close
+	locked = would_lock()
 
 	if (locked and !was_locked) or (!locked and was_locked):
 		if !locked:
@@ -59,6 +48,19 @@ func _physics_process(delta: float) -> void:
 
 	was_locked = locked
 		
+
+# Whether this airlock is closed given where everything is right now: it opens
+# when a same-id airlock sits next to it along both their facings. player.gd
+# calls this right after a move to catch airlocks closing on something.
+func would_lock() -> bool:
+	var dir = Vector2.UP.rotated(rotation.y)
+	dir = Vector2i(roundi(dir.x), roundi(dir.y))
+	for airlock in get_tree().get_nodes_in_group("airlocks"):
+		var airlock_dir = Vector2.UP.rotated(airlock.rotation.y)
+		airlock_dir = Vector2i(roundi(airlock_dir.x), roundi(airlock_dir.y))
+		if (airlock.get_loc() == get_loc() + dir or airlock.get_loc() == get_loc() - dir) and (airlock.get_loc() == get_loc() + airlock_dir or airlock.get_loc() == get_loc() - airlock_dir) and airlock.id == id:
+			return false
+	return true
 
 func get_loc():
 	if get_parent() != null and (get_parent() is ShapeThreeD):

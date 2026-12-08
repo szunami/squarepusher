@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://3d/core/starfield.gdshader" id="1_star"]
+
+[sub_resource type="Gradient" id="Gradient_star"]
+offsets = PackedFloat32Array(0, 0.25, 0.55, 0.8, 0.92, 1)
+colors = PackedColorArray(0.25, 0.28, 0.4, 1, 0.55, 0.65, 1, 1, 0.9, 0.93, 1, 1, 1, 0.95, 0.8, 1, 1, 0.75, 0.45, 1, 1, 0.5, 0.4, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_star"]
+gradient = SubResource("Gradient_star")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_star"]
+emission_shape = 3
+emission_box_extents = Vector3(1500, 500, 1500)
+gravity = Vector3(0, 0, 0)
+scale_min = 3.0
+scale_max = 11.0
+color_initial_ramp = SubResource("GradientTexture1D_star")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_star"]
+render_priority = -100
+shader = ExtResource("1_star")
+
+[sub_resource type="QuadMesh" id="QuadMesh_star"]
+material = SubResource("ShaderMaterial_star")
+
+[node name="Starfield" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -900, 0)
+cast_shadow = 0
+amount = 40000
+lifetime = 100000.0
+explosiveness = 1.0
+use_fixed_seed = true
+seed = 1337
+visibility_aabb = AABB(-1600, -600, -1600, 3200, 1200, 3200)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_star")
+draw_pass_1 = SubResource("QuadMesh_star")

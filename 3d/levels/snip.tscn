@@ -1,0 +1,934 @@
+[gd_scene format=3 uid="uid://ks4w17kkj0kw"]
+
+[ext_resource type="PackedScene" uid="uid://chf0nsqyry1qj" path="res://3d/core/immovable_shape.tscn" id="1_14nk6"]
+[ext_resource type="Script" uid="uid://c6d4w61rommby" path="res://3d/core/shape.gd" id="2_enjdl"]
+[ext_resource type="PackedScene" uid="uid://dj5p54qvby05g" path="res://3d/core/block.tscn" id="3_baxsq"]
+[ext_resource type="PackedScene" uid="uid://bpeg23jvxrvla" path="res://3d/core/airlock.tscn" id="4_fogmc"]
+[ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/core/player.gd" id="5_pn224"]
+[ext_resource type="PackedScene" path="res://3d/core/starfield.tscn" id="6_us35y"]
+[ext_resource type="PackedScene" uid="uid://bjnkju7pgghx2" path="res://3d/core/shape.tscn" id="7_h2lso"]
+[ext_resource type="Script" uid="uid://ct4wx283hcr8u" path="res://3d/core/block.gd" id="8_8roy1"]
+[ext_resource type="PackedScene" uid="uid://c1onsyrhndhee" path="res://3d/core/goal.tscn" id="9_h1wye"]
+[ext_resource type="Texture2D" uid="uid://bj61uvseu48ck" path="res://3d/textures/50-free-textures-4+normalmaps/199_norm.JPG" id="10_rv2rq"]
+[ext_resource type="Script" uid="uid://dm3eqinc38x41" path="res://3d/core/goal.gd" id="11_m3rhp"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iysmm"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_58ob6"]
+sky_material = SubResource("ProceduralSkyMaterial_iysmm")
+
+[sub_resource type="Environment" id="Environment_i00xn"]
+background_mode = 1
+background_color = Color(0, 0, 0.012, 1)
+sky = SubResource("Sky_58ob6")
+ambient_light_source = 3
+reflected_light_source = 2
+
+[sub_resource type="BoxMesh" id="BoxMesh_w46g8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlxht"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 1, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mdh83"]
+resource_local_to_scene = true
+albedo_color = Color(1, 0, 1, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4uk5v"]
+resource_local_to_scene = true
+albedo_color = Color(1, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sfq5o"]
+resource_local_to_scene = true
+albedo_color = Color(1, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="BoxMesh" id="BoxMesh_1abct"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r11wl"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 1, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xnq41"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 1, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jf6gm"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 1, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="BoxMesh" id="BoxMesh_h6hud"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4svp"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pntf6"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kl5ty"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6gbmu"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bxopk"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m1glf"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3e1g"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eluib"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u26hx"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nf0eo"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2qn3a"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5jsaa"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_amul3"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uijpn"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a3hn4"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t17vb"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0g422"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qwg6q"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c84ch"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u4eot"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cyqq"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gf2k8"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jvuul"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n7geh"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cg4go"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cqwee"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x1vq0"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uw5y1"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lkdad"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ko73"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0tniu"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4u6gh"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5dg41"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7q17a"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1mixq"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lg73w"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ya0ys"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_st7xp"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ycwui"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jho2b"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0s0cx"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qfvek"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e336w"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_axk54"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x3xb2"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3d4hf"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ubm68"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hnowy"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bo025"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jy5dd"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_odyec"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 0, 1)
+stencil_flags = 2
+stencil_color = Color(1, 1, 1, 1)
+stencil_outline_thickness = 0.13
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_e033y"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3j7hk"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 1, 1)
+normal_enabled = true
+normal_scale = 8.0
+normal_texture = ExtResource("10_rv2rq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2pnln"]
+resource_local_to_scene = true
+albedo_color = Color(0, 1, 1, 1)
+normal_enabled = true
+normal_scale = 8.0
+normal_texture = ExtResource("10_rv2rq")
+
+[node name="Node3D" type="Node3D" unique_id=1919396831]
+
+[node name="ImmovableShape" parent="." unique_id=693179613 instance=ExtResource("1_14nk6")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1331164766]
+environment = SubResource("Environment_i00xn")
+
+[node name="Shape4" type="Node3D" parent="." unique_id=1015776735 groups=["shapes"]]
+script = ExtResource("2_enjdl")
+loc = Vector2i(5, 2)
+id = 6
+
+[node name="Box10" parent="Shape4" unique_id=290301156 instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -2)
+mesh = SubResource("BoxMesh_w46g8")
+surface_material_override/0 = SubResource("StandardMaterial3D_vlxht")
+loc = Vector2i(-3, -4)
+
+[node name="Box26" parent="Shape4" unique_id=402733619 instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+mesh = SubResource("BoxMesh_w46g8")
+surface_material_override/0 = SubResource("StandardMaterial3D_mdh83")
+loc = Vector2i(-3, -2)
+
+[node name="Airlock9" parent="Shape4" unique_id=1949995099 instance=ExtResource("4_fogmc")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 0, -1)
+loc = Vector2i(-3, -3)
+id = 1
+
+[node name="Shape5" type="Node3D" parent="." unique_id=1694267318 groups=["shapes"]]
+script = ExtResource("2_enjdl")
+loc = Vector2i(9, 2)
+id = 4
+
+[node name="Box12" parent="Shape5" unique_id=1542156623 instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2)
+mesh = SubResource("BoxMesh_w46g8")
+surface_material_override/0 = SubResource("StandardMaterial3D_4uk5v")
+loc = Vector2i(-5, 0)
+
+[node name="Box13" parent="Shape5" unique_id=809889914 instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2)
+mesh = SubResource("BoxMesh_w46g8")
+surface_material_override/0 = SubResource("StandardMaterial3D_sfq5o")
+loc = Vector2i(-5, -4)
+
+[node name="Airlock2" parent="Shape5" unique_id=555631984 instance=ExtResource("4_fogmc")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 0)
+loc = Vector2i(-5, -2)
+id = 1
+
+[node name="Airlock" parent="Shape5" unique_id=663046071 instance=ExtResource("4_fogmc")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, -1)
+loc = Vector2i(-5, -3)
+id = 1
+
+[node name="Airlock3" parent="Shape5" unique_id=1897426486 instance=ExtResource("4_fogmc")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 0, 1)
+loc = Vector2i(-5, -1)
+id = 1
+
+[node name="Player" type="MeshInstance3D" parent="." unique_id=1357561091]
+mesh = SubResource("BoxMesh_1abct")
+script = ExtResource("5_pn224")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1541215422]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
+
+[node name="Starfield" parent="." unique_id=1168166578 instance=ExtResource("6_us35y")]
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=16728999]
+transform = Transform3D(-0.68669564, -0.23853345, -0.68669564, -0.70710677, -4.537965e-08, 0.70710677, -0.16866864, 0.9711344, -0.1686686, 0, 8, 0)
+light_energy = 0.5
+shadow_enabled = true
+
+[node name="Shape" parent="." unique_id=280553205 instance=ExtResource("7_h2lso")]
+loc = Vector2i(-4, 3)
+id = 5
+
+[node name="Box" parent="Shape" unique_id=1354197081 instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+mesh = SubResource("BoxMesh_w46g8")
+surface_material_override/0 = SubResource("StandardMaterial3D_r11wl")
+loc = Vector2i(3, -4)
+
+[node name="Box2" parent="Shape" unique_id=547913945 instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -1)
+mesh = SubResource("BoxMesh_w46g8")
+surface_material_override/0 = SubResource("StandardMaterial3D_xnq41")
+loc = Vector2i(2, -4)
+
+[node name="Box3" parent="Shape" unique_id=8988493 instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -1)
+mesh = SubResource("BoxMesh_w46g8")
+surface_material_override/0 = SubResource("StandardMaterial3D_jf6gm")
+loc = Vector2i(1, -4)
+
+[node name="Shape2" parent="." unique_id=1007335356 instance=ExtResource("7_h2lso")]
+loc = Vector2i(-14, -5)
+
+[node name="Box" type="MeshInstance3D" parent="Shape2" unique_id=1174940153 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_m4svp")
+script = ExtResource("8_8roy1")
+loc = Vector2i(16, -1)
+
+[node name="Box3" type="MeshInstance3D" parent="Shape2" unique_id=1838733597 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_pntf6")
+script = ExtResource("8_8roy1")
+loc = Vector2i(14, -1)
+
+[node name="Box4" type="MeshInstance3D" parent="Shape2" unique_id=111979670 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_kl5ty")
+script = ExtResource("8_8roy1")
+loc = Vector2i(13, -1)
+
+[node name="Box5" type="MeshInstance3D" parent="Shape2" unique_id=1686727671 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_6gbmu")
+script = ExtResource("8_8roy1")
+loc = Vector2i(12, -1)
+
+[node name="Box6" type="MeshInstance3D" parent="Shape2" unique_id=1524591933 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_bxopk")
+script = ExtResource("8_8roy1")
+loc = Vector2i(11, -1)
+
+[node name="Box7" type="MeshInstance3D" parent="Shape2" unique_id=2030338429 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_m1glf")
+script = ExtResource("8_8roy1")
+loc = Vector2i(10, -1)
+
+[node name="Box8" type="MeshInstance3D" parent="Shape2" unique_id=452656852 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_a3e1g")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, -1)
+
+[node name="Box9" type="MeshInstance3D" parent="Shape2" unique_id=74507845 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -5)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_eluib")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 0)
+
+[node name="Box10" type="MeshInstance3D" parent="Shape2" unique_id=837880088 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_u26hx")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 1)
+
+[node name="Box11" type="MeshInstance3D" parent="Shape2" unique_id=1941510529 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -3)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_nf0eo")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 2)
+
+[node name="Box14" type="MeshInstance3D" parent="Shape2" unique_id=1163391200 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -2)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_2qn3a")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 3)
+
+[node name="Box15" type="MeshInstance3D" parent="Shape2" unique_id=1578243322 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, -1)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_5jsaa")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 4)
+
+[node name="Box16" type="MeshInstance3D" parent="Shape2" unique_id=1870350841 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 0)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_amul3")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 5)
+
+[node name="Box17" type="MeshInstance3D" parent="Shape2" unique_id=345585137 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 1)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_uijpn")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 6)
+
+[node name="Box18" type="MeshInstance3D" parent="Shape2" unique_id=713175584 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 2)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_a3hn4")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 7)
+
+[node name="Box19" type="MeshInstance3D" parent="Shape2" unique_id=303110859 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 3)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_t17vb")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 8)
+
+[node name="Box20" type="MeshInstance3D" parent="Shape2" unique_id=17830473 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_0g422")
+script = ExtResource("8_8roy1")
+loc = Vector2i(9, 9)
+
+[node name="Box21" type="MeshInstance3D" parent="Shape2" unique_id=569287125 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_qwg6q")
+script = ExtResource("8_8roy1")
+loc = Vector2i(10, 9)
+
+[node name="Box22" type="MeshInstance3D" parent="Shape2" unique_id=594071322 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_c84ch")
+script = ExtResource("8_8roy1")
+loc = Vector2i(11, 9)
+
+[node name="Box23" type="MeshInstance3D" parent="Shape2" unique_id=133338217 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_u4eot")
+script = ExtResource("8_8roy1")
+loc = Vector2i(12, 9)
+
+[node name="Box24" type="MeshInstance3D" parent="Shape2" unique_id=1222310829 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_8cyqq")
+script = ExtResource("8_8roy1")
+loc = Vector2i(13, 9)
+
+[node name="Box25" type="MeshInstance3D" parent="Shape2" unique_id=1560446349 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_gf2k8")
+script = ExtResource("8_8roy1")
+loc = Vector2i(14, 9)
+
+[node name="Box26" type="MeshInstance3D" parent="Shape2" unique_id=622650630 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_jvuul")
+script = ExtResource("8_8roy1")
+loc = Vector2i(15, 9)
+
+[node name="Box27" type="MeshInstance3D" parent="Shape2" unique_id=2102016449 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_n7geh")
+script = ExtResource("8_8roy1")
+loc = Vector2i(16, 9)
+
+[node name="Box28" type="MeshInstance3D" parent="Shape2" unique_id=272285142 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_cg4go")
+script = ExtResource("8_8roy1")
+loc = Vector2i(17, 9)
+
+[node name="Box29" type="MeshInstance3D" parent="Shape2" unique_id=725671722 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_cqwee")
+script = ExtResource("8_8roy1")
+loc = Vector2i(18, 9)
+
+[node name="Box30" type="MeshInstance3D" parent="Shape2" unique_id=152208097 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_x1vq0")
+script = ExtResource("8_8roy1")
+loc = Vector2i(19, 9)
+
+[node name="Box31" type="MeshInstance3D" parent="Shape2" unique_id=1201681563 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_uw5y1")
+script = ExtResource("8_8roy1")
+loc = Vector2i(20, 9)
+
+[node name="Box32" type="MeshInstance3D" parent="Shape2" unique_id=1426587408 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_lkdad")
+script = ExtResource("8_8roy1")
+loc = Vector2i(21, 9)
+
+[node name="Box33" type="MeshInstance3D" parent="Shape2" unique_id=960520353 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_4ko73")
+script = ExtResource("8_8roy1")
+loc = Vector2i(22, 9)
+
+[node name="Box34" type="MeshInstance3D" parent="Shape2" unique_id=2032515445 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_0tniu")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 9)
+
+[node name="Box35" type="MeshInstance3D" parent="Shape2" unique_id=85121765 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 3)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_4u6gh")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 8)
+
+[node name="Box36" type="MeshInstance3D" parent="Shape2" unique_id=2038972915 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 2)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_5dg41")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 7)
+
+[node name="Box37" type="MeshInstance3D" parent="Shape2" unique_id=528107802 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 1)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_7q17a")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 6)
+
+[node name="Box38" type="MeshInstance3D" parent="Shape2" unique_id=1315525398 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_1mixq")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 5)
+
+[node name="Box39" type="MeshInstance3D" parent="Shape2" unique_id=1813346503 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -1)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_lg73w")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 4)
+
+[node name="Box40" type="MeshInstance3D" parent="Shape2" unique_id=1786511251 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -2)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_ya0ys")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 3)
+
+[node name="Box41" type="MeshInstance3D" parent="Shape2" unique_id=1514121290 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -3)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_st7xp")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 2)
+
+[node name="Box42" type="MeshInstance3D" parent="Shape2" unique_id=1680140871 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -4)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_ycwui")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 1)
+
+[node name="Box43" type="MeshInstance3D" parent="Shape2" unique_id=2108039730 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -5)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_jho2b")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, 0)
+
+[node name="Box44" type="MeshInstance3D" parent="Shape2" unique_id=1870720460 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_0s0cx")
+script = ExtResource("8_8roy1")
+loc = Vector2i(23, -1)
+
+[node name="Box45" type="MeshInstance3D" parent="Shape2" unique_id=268405573 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_qfvek")
+script = ExtResource("8_8roy1")
+loc = Vector2i(22, -1)
+
+[node name="Box46" type="MeshInstance3D" parent="Shape2" unique_id=1658142011 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_e336w")
+script = ExtResource("8_8roy1")
+loc = Vector2i(21, -1)
+
+[node name="Box47" type="MeshInstance3D" parent="Shape2" unique_id=1129741096 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_axk54")
+script = ExtResource("8_8roy1")
+loc = Vector2i(20, -1)
+
+[node name="Box48" type="MeshInstance3D" parent="Shape2" unique_id=1765559121 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_x3xb2")
+script = ExtResource("8_8roy1")
+loc = Vector2i(19, -1)
+
+[node name="Box49" type="MeshInstance3D" parent="Shape2" unique_id=117794681 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -6)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_3d4hf")
+script = ExtResource("8_8roy1")
+loc = Vector2i(18, -1)
+
+[node name="Box2" type="MeshInstance3D" parent="Shape2" unique_id=854321575 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -7)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_ubm68")
+script = ExtResource("8_8roy1")
+loc = Vector2i(18, -2)
+
+[node name="Box12" type="MeshInstance3D" parent="Shape2" unique_id=49560014 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -7)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_hnowy")
+script = ExtResource("8_8roy1")
+loc = Vector2i(16, -2)
+
+[node name="Box13" type="MeshInstance3D" parent="Shape2" unique_id=2081553442 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -7)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_bo025")
+script = ExtResource("8_8roy1")
+loc = Vector2i(14, -2)
+
+[node name="Box50" type="MeshInstance3D" parent="Shape2" unique_id=377195085 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -7)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_jy5dd")
+script = ExtResource("8_8roy1")
+loc = Vector2i(15, -2)
+
+[node name="Box51" type="MeshInstance3D" parent="Shape2" unique_id=575819048 groups=["blocks"] instance=ExtResource("3_baxsq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -7)
+mesh = SubResource("BoxMesh_h6hud")
+surface_material_override/0 = SubResource("StandardMaterial3D_odyec")
+script = ExtResource("8_8roy1")
+loc = Vector2i(17, -2)
+
+[node name="Goal" type="MeshInstance3D" parent="Shape2" unique_id=1695223330 groups=["goals"] instance=ExtResource("9_h1wye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.5, -6)
+mesh = SubResource("PlaneMesh_e033y")
+surface_material_override/0 = SubResource("StandardMaterial3D_3j7hk")
+script = ExtResource("11_m3rhp")
+loc = Vector2i(15, -1)
+id = 5
+
+[node name="Goal2" type="MeshInstance3D" parent="Shape2" unique_id=2004781686 groups=["goals"] instance=ExtResource("9_h1wye")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, -0.5, -6)
+mesh = SubResource("PlaneMesh_e033y")
+surface_material_override/0 = SubResource("StandardMaterial3D_2pnln")
+script = ExtResource("11_m3rhp")
+loc = Vector2i(17, -1)
+id = 5
+
+[node name="Shape3" parent="." unique_id=843283699 instance=ExtResource("7_h2lso")]
+loc = Vector2i(-9, -1)
+id = 5

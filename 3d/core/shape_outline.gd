@@ -39,7 +39,8 @@ func _process(_delta: float) -> void:
 		return
 	var blocks: Array[Block3D] = []
 	for child in shape.get_children():
-		if child is Block3D:
+		# Blocks destroyed by an airlock leave their group (see player.gd).
+		if child is Block3D and child.is_in_group("blocks"):
 			blocks.append(child)
 	if blocks.is_empty():
 		mesh = null

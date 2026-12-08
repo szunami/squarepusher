@@ -17,6 +17,17 @@ var move_log := ""
 var camera: Camera3D
 var camera_offset := Vector3.ZERO
 
+# Things an airlock closed on, by the turn key their move was saved under
+# (turn - 1, like set_loc): turn -> Array of [node, group]. Destroyed blocks
+# and portals are hidden and taken out of their group, so pushes, goals,
+# outlines and portal pairing all skip them, but they're kept so undo can
+# bring them back.
+var destroyed: Dictionary = {}
+# The player itself was caught in an airlock: hidden, and only undo or reset
+# do anything.
+var dead := false
+var _mesh = null
+
 func _ready() -> void:
 	locs[0] = loc
 	# Portals look the player up through this group to show a preview.
@@ -79,6 +90,7 @@ func _physics_process(delta: float) -> void:
 			move_log = move_log.substr(0, move_log.length() - 1)
 			undo(turn)
 			turn = turn - 1
+			restore_destroyed(turn)
 			for shape in get_tree().get_nodes_in_group("shapes"):
 				shape.undo(turn)
 			# Blocks and portals that went through a portal on their own.
@@ -87,7 +99,9 @@ func _physics_process(delta: float) -> void:
 			for portal in get_tree().get_nodes_in_group("portals"):
 				portal.undo(turn)
 
-	if Input.is_action_just_pressed("up"):
+	if dead:
+		pass
+	elif Input.is_action_just_pressed("up"):
 		turn += 1
 		move += Vector2i.UP
 		move_log += "U"
@@ -117,6 +131,7 @@ func _physics_process(delta: float) -> void:
 					else:
 						moved.set_loc(moved.get_loc() + plan[moved], turn - 1)
 				set_loc(step[0])
+				crush_airlocks(turn - 1)
 
 	for lava in get_tree().get_nodes_in_group("lava"):
 		if lava.get_loc() == loc:
@@ -323,6 +338,48 @@ func carry_portal(portal: Portal3D, d: Vector2i, dest: Vector2i, offsets: Dictio
 				return false
 	return true
 
+# Airlocks that this move closed destroy whatever is in their cell: blocks and
+# portals of other shapes, and the player. airlock.locked still holds the state
+# from before the move (airlocks update it in their own _physics_process).
+func crush_airlocks(key: int) -> void:
+	for airlock in get_tree().get_nodes_in_group("airlocks"):
+		if airlock.locked or !airlock.would_lock():
+			continue
+		var cell: Vector2i = airlock.get_loc()
+		for group in ["blocks", "portals"]:
+			for node in get_tree().get_nodes_in_group(group):
+				if node.get_loc() == cell and node.get_parent() != airlock.get_parent():
+					destroy(node, group, key)
+		if loc == cell and !dead:
+			destroy(self, "player", key)
+
+func destroy(node: Node3D, group: String, key: int) -> void:
+	print("destroyed ", node.name)
+	if !destroyed.has(key):
+		destroyed[key] = []
+	destroyed[key].push_back([node, group])
+	if node == self:
+		# Hide the mesh only: hiding the node would hide the camera too.
+		dead = true
+		_mesh = get("mesh")
+		set("mesh", null)
+		return
+	node.visible = false
+	node.remove_from_group(group)
+
+func restore_destroyed(key: int) -> void:
+	if !destroyed.has(key):
+		return
+	for entry in destroyed[key]:
+		var node: Node3D = entry[0]
+		if node == self:
+			dead = false
+			set("mesh", _mesh)
+			continue
+		node.visible = true
+		node.add_to_group(entry[1])
+	destroyed.erase(key)
+
 # The block in cell, or null.
 func block_at(cell: Vector2i) -> Block3D:
 	for block in get_tree().get_nodes_in_group("blocks"):
@@ -334,7 +391,11 @@ func block_at(cell: Vector2i) -> Block3D:
 func pieces(shape) -> Array:
 	var result = []
 	for piece in shape.get_children():
-		if piece is Block3D or piece is Portal3D or (piece is Airlock3D and piece.locked):
+		if piece is Block3D or piece is Portal3D:
+			# Destroyed pieces have left their group.
+			if piece.is_in_group("blocks") or piece.is_in_group("portals"):
+				result.push_back(piece)
+		elif piece is Airlock3D and piece.locked:
 			result.push_back(piece)
 	return result
 

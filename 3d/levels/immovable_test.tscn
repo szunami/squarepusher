@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dj5p54qvby05g" path="res://3d/core/block.tscn" id="5_i0e0b"]
 [ext_resource type="PackedScene" uid="uid://chf0nsqyry1qj" path="res://3d/core/immovable_shape.tscn" id="6_je6up"]
 [ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/core/player.gd" id="6_opbkh"]
-[ext_resource type="Texture2D" uid="uid://cglx1jt1essud" path="res://events/bitmap.png" id="7_fib0k"]
+[ext_resource type="PackedScene" path="res://3d/core/starfield.tscn" id="starfield_bg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iysmm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -17,8 +17,11 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_iysmm")
 
 [sub_resource type="Environment" id="Environment_i00xn"]
-background_mode = 2
+background_mode = 1
+background_color = Color(0, 0, 0.012, 1)
 sky = SubResource("Sky_58ob6")
+ambient_light_source = 3
+reflected_light_source = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_je6up"]
 resource_local_to_scene = true
@@ -375,13 +378,6 @@ albedo_color = Color(0, 1, 0, 1)
 resource_local_to_scene = true
 
 [sub_resource type="BoxMesh" id="BoxMesh_1abct"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_rq0cl"]
-size = Vector2(64, 64)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1abct"]
-shading_mode = 0
-albedo_texture = ExtResource("7_fib0k")
 
 [node name="Node3D" type="Node3D" unique_id=1919396831]
 
@@ -777,8 +773,5 @@ light_energy = 0.25
 shadow_enabled = true
 metadata/_edit_lock_ = true
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1168166578]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32, 0)
-mesh = SubResource("PlaneMesh_rq0cl")
-surface_material_override/0 = SubResource("StandardMaterial3D_1abct")
+[node name="Starfield" parent="." unique_id=1168166578 instance=ExtResource("starfield_bg")]
 metadata/_edit_lock_ = true

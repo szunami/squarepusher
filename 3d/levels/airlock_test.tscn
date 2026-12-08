@@ -5,9 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://bpeg23jvxrvla" path="res://3d/core/airlock.tscn" id="2_c87dw"]
 [ext_resource type="PackedScene" uid="uid://dj5p54qvby05g" path="res://3d/core/block.tscn" id="3_c87dw"]
 [ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/core/player.gd" id="4_pejty"]
-[ext_resource type="Texture2D" uid="uid://cglx1jt1essud" path="res://events/bitmap.png" id="5_1bq2o"]
 [ext_resource type="Texture2D" uid="uid://bj61uvseu48ck" path="res://3d/textures/50-free-textures-4+normalmaps/199_norm.JPG" id="5_c87dw"]
 [ext_resource type="PackedScene" uid="uid://c1onsyrhndhee" path="res://3d/core/goal.tscn" id="6_pejty"]
+[ext_resource type="PackedScene" path="res://3d/core/starfield.tscn" id="starfield_bg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iysmm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -17,8 +17,11 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_iysmm")
 
 [sub_resource type="Environment" id="Environment_i00xn"]
-background_mode = 2
+background_mode = 1
+background_color = Color(0, 0, 0.012, 1)
 sky = SubResource("Sky_58ob6")
+ambient_light_source = 3
+reflected_light_source = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pejty"]
 resource_local_to_scene = true
@@ -546,13 +549,6 @@ normal_enabled = true
 normal_scale = 8.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_1abct"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_rq0cl"]
-size = Vector2(64, 64)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1abct"]
-shading_mode = 0
-albedo_texture = ExtResource("5_1bq2o")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_68e4u"]
 resource_local_to_scene = true
@@ -1122,10 +1118,7 @@ script = ExtResource("4_pejty")
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=825394770]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1168166578]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32, 0)
-mesh = SubResource("PlaneMesh_rq0cl")
-surface_material_override/0 = SubResource("StandardMaterial3D_1abct")
+[node name="Starfield" parent="." unique_id=1168166578 instance=ExtResource("starfield_bg")]
 metadata/_edit_lock_ = true
 
 [node name="Shape8" type="Node3D" parent="." unique_id=1018006956 groups=["shapes"]]

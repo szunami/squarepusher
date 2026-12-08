@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bj61uvseu48ck" path="res://3d/textures/50-free-textures-4+normalmaps/199_norm.JPG" id="6_33hit"]
 [ext_resource type="Script" uid="uid://dm3eqinc38x41" path="res://3d/core/goal.gd" id="7_i2tg8"]
 [ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/core/player.gd" id="8_0tix5"]
-[ext_resource type="Texture2D" uid="uid://cglx1jt1essud" path="res://events/bitmap.png" id="9_xdbf4"]
+[ext_resource type="PackedScene" path="res://3d/core/starfield.tscn" id="starfield_bg"]
 [ext_resource type="PackedScene" uid="uid://bjnkju7pgghx2" path="res://3d/core/shape.tscn" id="10_hl0yg"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_rq0cl"]
@@ -33,8 +33,11 @@ ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 sky_material = SubResource("ProceduralSkyMaterial_iysmm")
 
 [sub_resource type="Environment" id="Environment_i00xn"]
-background_mode = 2
+background_mode = 1
+background_color = Color(0, 0, 0.012, 1)
 sky = SubResource("Sky_58ob6")
+ambient_light_source = 3
+reflected_light_source = 2
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgkfn"]
 resource_local_to_scene = true
@@ -376,13 +379,6 @@ stencil_color = Color(1, 1, 1, 1)
 stencil_outline_thickness = 0.13
 
 [sub_resource type="BoxMesh" id="BoxMesh_1abct"]
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_rq0cl"]
-size = Vector2(64, 64)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1abct"]
-shading_mode = 0
-albedo_texture = ExtResource("9_xdbf4")
 
 [node name="Node3D" type="Node3D" unique_id=1919396831]
 
@@ -764,10 +760,7 @@ script = ExtResource("8_0tix5")
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1541215422]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 20, 0)
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1168166578]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -32, 0)
-mesh = SubResource("PlaneMesh_rq0cl")
-surface_material_override/0 = SubResource("StandardMaterial3D_1abct")
+[node name="Starfield" parent="." unique_id=1168166578 instance=ExtResource("starfield_bg")]
 metadata/_edit_lock_ = true
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=16728999]
