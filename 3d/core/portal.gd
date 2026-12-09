@@ -4,12 +4,12 @@ extends MeshInstance3D
 class_name Portal3D
 
 # Portals come in pairs: portals with the same id are linked.
-# From its back and sides a portal acts like a block of its shape (in an
-# Immovable it's a wall). Its open side is the mouth: whatever moves into the
-# mouth is spat straight out of the paired portal's mouth, moving the way that
-# mouth faces, and pushes whatever is there. Nothing ever sits on a portal.
-# The three walls show the solid sides. See player.gd.
-# Something inside a portal is drawn half in each: see _update_ghost.
+# A portal is a cell with walls on its back and sides (from outside they act
+# like blocks of its shape; in an Immovable they're walls) and an open mouth.
+# The portal surface (the ring) is on the back wall: something in the cell
+# pushed against the back goes through into the partner's cell, moving out
+# of the partner's mouth. Each portal cell can hold one thing. See player.gd.
+# Something partway through a portal's back is drawn on both sides: see _update_ghost.
 # The id is a pairing colour, like an airlock's id, separate from shape ids.
 
 @export var move_by_amount = Vector2i.ZERO:
@@ -103,10 +103,10 @@ func _layout_walls() -> void:
 		_walls[i].position = Vector3(n.x * 0.46, 0.45, n.y * 0.46)
 		var mesh: BoxMesh = _walls[i].mesh
 		mesh.size = Vector3(0.08, 1.0, 0.92) if n.x != 0 else Vector3(0.92, 1.0, 0.08)
-	# Turn the ring's hole (its y axis) to point out of the mouth, standing in
-	# the middle of the cell.
+	# Turn the ring's hole (its y axis) to point out of the mouth, standing
+	# against the back wall.
 	var out := Vector3(d.x, 0, d.y)
-	_ring.transform = Transform3D(Basis(Vector3.UP.cross(out).normalized(), PI / 2), Vector3(0, 0.45, 0))
+	_ring.transform = Transform3D(Basis(Vector3.UP.cross(out).normalized(), PI / 2), Vector3(-d.x * 0.34, 0.45, -d.y * 0.34))
 	_walls_for = mouth
 
 # Unit grid direction pointing out of the mouth.
@@ -133,17 +133,22 @@ func _physics_process(delta: float) -> void:
 
 	_update_ghost()
 
-# The block or player whose drawn position is inside this portal (less than a
-# cell from its middle, so also while sliding in or out through the mouth),
-# or null. Something just behind or beside the portal (e.g. pushing it, both
-# sliding) isn't inside, even if the slide brings it close for a moment.
+# Middle of the back wall, where the portal surface is.
+func back_point() -> Vector3:
+	var n := mouth_dir()
+	return global_position - Vector3(n.x, 0, n.y) * 0.5
+
+# The block or player drawn partly through this portal's back wall (in line
+# with the mouth and less than half a cell from the back), or null. Something
+# sitting in the portal cell isn't through it.
 func find_guest() -> MeshInstance3D:
-	var here := Vector2(global_position.x, global_position.z)
+	var back := back_point()
+	var here := Vector2(back.x, back.z)
 	var n := Vector2(mouth_dir().x, mouth_dir().y)
 	for node in get_tree().get_nodes_in_group("blocks") + get_tree().get_nodes_in_group("player"):
 		if node is MeshInstance3D and node.get_parent() != get_parent() and node.is_visible_in_tree():
 			var rel := Vector2(node.global_position.x, node.global_position.z) - here
-			if rel.length() < 0.99 and rel.dot(n) >= -0.3 and absf(rel.dot(Vector2(n.y, -n.x))) < 0.3:
+			if rel.dot(n) < 0.49 and rel.dot(n) > -0.5 and absf(rel.dot(Vector2(n.y, -n.x))) < 0.3:
 				return node
 	return null
 
@@ -160,7 +165,7 @@ func _update_ghost() -> void:
 		return
 	var n := Vector3(mouth_dir().x, 0, mouth_dir().y)
 
-	# Cut what's in this portal at the middle, keeping the mouth side. Not in
+	# Cut what's through this portal at the back wall, keeping the mouth side. Not in
 	# the editor: material_override would get saved into the scene.
 	var guest: MeshInstance3D = null if Engine.is_editor_hint() else find_guest()
 	if guest != _guest:
@@ -169,13 +174,13 @@ func _update_ghost() -> void:
 		_guest = guest
 	if _guest != null:
 		_guest_material.set_shader_parameter("albedo", _base_color(_guest))
-		_guest_material.set_shader_parameter("clip_point", global_position)
+		_guest_material.set_shader_parameter("clip_point", back_point())
 		_guest_material.set_shader_parameter("clip_normal", n)
 		_guest.material_override = _guest_material
 
-	# Draw the partner's guest coming out of this portal's mouth: its place
-	# relative to the partner, turned so going into the partner's mouth means
-	# coming out of this one.
+	# Draw the part of the partner's guest that's through its back wall coming
+	# out of this portal's back wall: its place relative to the partner's back,
+	# turned so going into the partner's mouth means coming out of this one.
 	var shown: MeshInstance3D = null
 	var partner: Portal3D = null
 	for p in partners():
@@ -189,15 +194,16 @@ func _update_ghost() -> void:
 	var into_partner := Vector2(-partner.mouth_dir().x, -partner.mouth_dir().y)
 	var out_here := Vector2(mouth_dir().x, mouth_dir().y)
 	var turn_2d := into_partner.angle_to(out_here)
-	var rel := shown.global_position - partner.global_position
+	var rel := shown.global_position - partner.back_point()
 	var rel_2d := Vector2(rel.x, rel.z).rotated(turn_2d)
 	# A turn of a in the x/z plane is a turn of -a around the y axis.
 	var ghost_basis := Basis(Vector3.UP, -turn_2d) * shown.global_transform.basis
-	var ghost_pos := Vector3(global_position.x + rel_2d.x, shown.global_position.y, global_position.z + rel_2d.y)
+	var back := back_point()
+	var ghost_pos := Vector3(back.x + rel_2d.x, shown.global_position.y, back.z + rel_2d.y)
 	_ghost.global_transform = Transform3D(ghost_basis, ghost_pos)
 	_ghost.mesh = shown.mesh
 	_ghost_material.set_shader_parameter("albedo", _base_color(shown))
-	_ghost_material.set_shader_parameter("clip_point", global_position)
+	_ghost_material.set_shader_parameter("clip_point", back_point())
 	_ghost_material.set_shader_parameter("clip_normal", n)
 	_ghost.visible = true
 

@@ -15,6 +15,9 @@ var move_log := ""
 @export var camera_follow_speed: float = 8.0
 
 var camera: Camera3D
+
+# Portal the player is in and pushing sideways during plan_move, or null.
+var _riding: Portal3D = null
 var camera_offset := Vector3.ZERO
 
 # Things an airlock closed on, by the turn key their move was saved under
@@ -57,15 +60,7 @@ func _process(delta: float) -> void:
 		return
 	# Exponential smoothing: same feel at any frame rate.
 	var weight = 1.0 - exp(-camera_follow_speed * delta)
-	var focus = global_position
-	# Inside a portal pair: aim halfway between the player and its preview on
-	# the paired portal.
-	var here: Portal3D = portal_at(loc)
-	if here != null:
-		var partner: Portal3D = partner_of(here)
-		if partner != null:
-			focus = (global_position + expand(partner.get_loc(), global_position.y)) / 2.0
-	camera.global_position = camera.global_position.lerp(focus + camera_offset, weight)
+	camera.global_position = camera.global_position.lerp(global_position + camera_offset, weight)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -122,7 +117,7 @@ func _physics_process(delta: float) -> void:
 	if move != Vector2i.ZERO:
 		var step: Variant = player_step(move)
 		if step != null:
-			var plan: Variant = plan_move(step[0], step[1])
+			var plan: Variant = plan_move(step[0], step[1], step[2], step[3] if step.size() > 3 else null)
 			if plan != null:
 				for moved in plan:
 					if moved is Block3D or moved is Portal3D:
@@ -152,30 +147,34 @@ func _physics_process(delta: float) -> void:
 	# if all_done:
 	# 	print("done")
 
-# Portals act like blocks of their shape from their back and sides: moving
-# into one pushes its shape (so a portal in an Immovable is a wall). Their
-# mouth side (Portal3D.mouth_dir(), pointing out of the mouth) is open:
-# - Moving into an empty pair's mouth stops you inside the pair, half in each
-#   side. (Logically you're at the portal you entered.)
-# - Moving into a mouth while the pair holds something pushes that out of the
-#   other end: out of the partner's mouth if it's in the portal you entered,
-#   out of this portal's mouth if it's in the partner.
-# - From inside you can only leave through a mouth: pushed further in (against
-#   the entered portal's mouth direction) you come out of the partner's mouth;
-#   pushed back the way you came you come out of the entered portal's mouth.
-#   Any other direction is blocked.
+# A portal is a cell walled on its back and sides, with the portal surface on
+# its back wall; its mouth side (Portal3D.mouth_dir(), pointing out of the
+# mouth) is open. Each portal cell can hold something, like any other cell.
+# - From outside, the walls act like blocks of the portal's shape: moving
+#   into them pushes that shape (so a portal in an Immovable is a wall).
+# - Something in a portal cell pushed against the back goes through: it
+#   lands in the partner portal's cell, moving out of the partner's mouth,
+#   and pushes whatever was there out of that mouth.
+# - Pushed out of the mouth it leaves normally; pushed sideways it pushes the
+#   portal (its side wall) along and stays in it.
 
 # Where the player ends up stepping in direction move: [cell, direction it's
 # moving when it gets there], or null if it can't move that way.
 func player_step(move: Vector2i) -> Variant:
+	# In a portal cell, moving sideways pushes the portal along (its side wall)
+	# and the player stays in it. Fourth entry: the portal being pushed.
+	var here: Portal3D = portal_at(loc)
+	if here != null and move != here.mouth_dir() and move != -here.mouth_dir():
+		return [loc + move, move, false, here]
 	var motion: Variant = piece_motion(loc, move)
 	if motion == null:
 		return null
-	return [loc + motion[0], motion[1]]
+	# Third entry: whether the step goes through a portal's back.
+	return [loc + motion[0], motion[1], motion[0] != move]
 
 # How a piece at cell moves when pushed in direction dir: [offset, direction
 # it's moving afterwards], or null if it can't. Only differs from [dir, dir]
-# for a piece inside a portal pair.
+# for a piece in a portal cell.
 # exclude: the piece's own shape (its own portals don't count).
 # moving: shapes already moving this turn; their portals carry the piece along.
 func piece_motion(cell: Vector2i, dir: Vector2i, exclude = null, moving: Dictionary = {}) -> Variant:
@@ -186,51 +185,44 @@ func piece_motion(cell: Vector2i, dir: Vector2i, exclude = null, moving: Diction
 		var partner: Portal3D = partner_of(portal)
 		if partner == null:
 			return null
-		var out: Vector2i = partner.mouth_dir()
-		return [partner.get_loc() + out - cell, out]
+		return [partner.get_loc() - cell, partner.mouth_dir()]
 	return null
 
 # Works out the player moving into cell dest going direction dir. Returns
 # shape -> offset for every shape that moves, or null if the push is blocked.
-func plan_move(dest: Vector2i, dir: Vector2i) -> Variant:
-	# Each entry is [cell, direction, direct]: something is moving into cell
-	# going that direction. The first is the player's own step, so whatever it
-	# hits is pushed directly by the player; everything after is indirect.
-	var queue = [[dest, dir, true]]
+# riding: a portal the player is in and pushing sideways (it moves with them).
+func plan_move(dest: Vector2i, dir: Vector2i, through_portal: bool = false, riding: Portal3D = null) -> Variant:
+	# Each entry is [cell, direction, direct, through]: something is moving into
+	# cell going that direction. The first is the player's own step, so whatever
+	# it hits is pushed directly by the player; everything after is indirect.
+	# through (optional) marks something arriving through a portal's back.
+	var queue = [[dest, dir, true, through_portal]]
 	var offsets = {}
+	_riding = riding
+	if riding != null:
+		if !push_shape(riding.get_parent(), dir, true, dest, offsets, queue):
+			return null
 	var i = 0
 	while i < queue.size():
 		var cell: Vector2i = queue[i][0]
 		var d: Vector2i = queue[i][1]
 		var direct: bool = queue[i][2]
+		var through: bool = queue[i].size() > 3 and queue[i][3]
 		i += 1
 
 		var portal: Portal3D = portal_at(cell)
+		var host = null
 		if portal != null and !offsets.has(portal.get_parent()):
-			if d != -portal.mouth_dir():
-				# Back or side: the portal is a block of its shape.
+			if !through and d != -portal.mouth_dir():
+				# Back or side wall from outside: a block of the portal's shape.
 				if !push_shape(portal.get_parent(), d, direct, dest, offsets, queue):
 					return null
 				continue
-			# Into the mouth: whatever is inside the pair is pushed out the other end.
-			var partner: Portal3D = partner_of(portal)
-			if partner == null:
-				return null
-			if loc == portal.get_loc() or loc == partner.get_loc():
-				return null  # The player is inside; it can't be pushed.
-			# In this portal: it's pushed further in, so it comes out of the
-			# partner. In the partner: it's pushed back out of the partner's mouth.
-			var inside: Variant = occupant_at(portal.get_loc(), portal.get_parent())
-			var push_dir: Vector2i = d
-			if inside == null:
-				inside = occupant_at(partner.get_loc(), partner.get_parent())
-				push_dir = partner.mouth_dir()
-			if inside != null and !offsets.has(inside):
-				if !push_shape(inside, push_dir, direct, dest, offsets, queue):
-					return null
-			continue
+			# Through the mouth (or the back, from the partner): whatever is in
+			# the cell gets pushed.
+			host = portal.get_parent()
 
-		var shape: Variant = occupant_at(cell)
+		var shape: Variant = occupant_at(cell, host)
 		if shape == null or offsets.has(shape):
 			continue
 		if !push_shape(shape, d, direct, dest, offsets, queue):
@@ -265,11 +257,17 @@ func push_shape(shape, d: Vector2i, direct: bool, dest: Vector2i, offsets: Dicti
 				var exit_cell: Vector2i = piece.get_loc() + through[0]
 				if exit_cell == dest:
 					return false
-				queue.push_back([exit_cell, through[1], false])
+				queue.push_back([exit_cell, through[1], false, true])
 			continue
 		var motion: Variant = piece_motion(piece.get_loc(), d, shape, offsets)
 		if motion == null:
-			return false
+			# Pushed sideways in a portal cell: it pushes the portal along.
+			var host: Portal3D = portal_at(piece.get_loc(), shape, offsets)
+			if host == null or d == host.mouth_dir() or d == -host.mouth_dir():
+				return false
+			if !push_shape(host.get_parent(), d, false, dest, offsets, queue):
+				return false
+			motion = [d, d]
 		if motion[0] != d:
 			if !(piece is Block3D):
 				return false
@@ -277,17 +275,16 @@ func push_shape(shape, d: Vector2i, direct: bool, dest: Vector2i, offsets: Dicti
 		var target: Vector2i = piece.get_loc() + motion[0]
 		if target == dest:
 			return false  # Would land where the player is stepping.
-		queue.push_back([target, motion[1], false])
+		queue.push_back([target, motion[1], false, motion[0] != d])
 	return true
 
 # A portal moving by d with its shape. Seen from the portal, everything else
 # moves the other way, so:
-# - Mouth first: whatever is just ahead goes into the portal (it stays put and
-#   ends up inside). Whatever was already inside comes out of the partner's
-#   mouth. If something goes in while the partner holds something, that's
-#   pushed out of the partner's mouth.
-# - Back first: it pushes what's ahead, and whatever was inside stays put,
-#   left in front of the mouth.
+# - Mouth first: whatever is just ahead ends up in the portal cell (it stays
+#   put). Whatever was already in the cell meets the back and goes through
+#   into the partner's cell, pushing what's there out of the partner's mouth.
+# - Back first: it pushes what's ahead, and whatever was in the cell stays
+#   put, left in front of the mouth.
 # - Side first: it pushes what's ahead and carries whatever is inside along,
 #   pushing the whole shape that belongs to.
 # A block inside that moves without its shape gets its own entry in offsets.
@@ -295,7 +292,7 @@ func push_shape(shape, d: Vector2i, direct: bool, dest: Vector2i, offsets: Dicti
 func carry_portal(portal: Portal3D, d: Vector2i, dest: Vector2i, offsets: Dictionary, queue: Array) -> bool:
 	var cell: Vector2i = portal.get_loc()
 	var ahead: Vector2i = cell + d
-	if ahead == dest:
+	if ahead == dest and portal != _riding:
 		return false  # Would land where the player is stepping.
 	var n: Vector2i = portal.mouth_dir()
 	var inside: Block3D = block_at(cell)
@@ -308,24 +305,17 @@ func carry_portal(portal: Portal3D, d: Vector2i, dest: Vector2i, offsets: Dictio
 		var swallow: bool = ahead_shape != null and !offsets.has(ahead_shape)
 		if swallow and !(ahead_shape is ShapeThreeD):
 			return false
-		if inside != null or swallow:
-			if partner == null or loc == partner.get_loc():
-				return false
 		if inside != null:
-			# Out of the partner's mouth (where the partner will be after this move).
+			if partner == null:
+				return false
+			# Into the partner's cell (where the partner will be after this move).
 			var partner_cell: Vector2i = partner.get_loc()
 			if offsets.has(partner.get_parent()):
 				partner_cell += d
-			var exit_cell: Vector2i = partner_cell + partner.mouth_dir()
-			if exit_cell == dest:
+			if partner_cell == dest:
 				return false
-			offsets[inside] = exit_cell - inside.get_loc()
-			queue.push_back([exit_cell, partner.mouth_dir(), false])
-		elif swallow:
-			var partner_shape: Variant = occupant_at(partner.get_loc())
-			if partner_shape != null and !offsets.has(partner_shape):
-				if !push_shape(partner_shape, partner.mouth_dir(), false, dest, offsets, queue):
-					return false
+			offsets[inside] = partner_cell - inside.get_loc()
+			queue.push_back([partner_cell, partner.mouth_dir(), false, true])
 		if !swallow:
 			queue.push_back([ahead, d, false])
 	elif d == -n:

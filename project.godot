@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="squarepusher"
-run/main_scene="uid://b054ae1mxo7ux"
+run/main_scene="uid://ddsw4abgqjuop"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
