@@ -204,7 +204,7 @@ func plan_move(dest: Vector2i, dir: Vector2i, through_portal: bool = false, ridi
 	_riding = riding
 	_turns = {}
 	if riding != null:
-		if !push_shape(riding.get_parent(), dir, true, dest, offsets, queue):
+		if !push_shape(riding.get_parent(), shape_dir(riding, dir), true, dest, offsets, queue):
 			return null
 	var i = 0
 	while i < queue.size():
@@ -219,17 +219,17 @@ func plan_move(dest: Vector2i, dir: Vector2i, through_portal: bool = false, ridi
 		if portal != null and !offsets.has(portal.get_parent()):
 			if !through and d != -portal.mouth_dir():
 				# Back or side wall from outside: a block of the portal's shape.
-				if !push_shape(portal.get_parent(), d, direct, dest, offsets, queue):
+				if !push_shape(portal.get_parent(), shape_dir(portal, d), direct, dest, offsets, queue):
 					return null
 				continue
 			# Through the mouth (or the back, from the partner): whatever is in
 			# the cell gets pushed.
 			host = portal.get_parent()
 
-		var shape: Variant = occupant_at(cell, host)
-		if shape == null or offsets.has(shape):
+		var hit: Variant = occupant_piece_at(cell, host)
+		if hit == null or offsets.has(hit.get_parent()):
 			continue
-		if !push_shape(shape, d, direct, dest, offsets, queue):
+		if !push_shape(hit.get_parent(), shape_dir(hit, d), direct, dest, offsets, queue):
 			return null
 	return offsets
 
@@ -276,7 +276,7 @@ func push_shape(shape, d: Vector2i, direct: bool, dest: Vector2i, offsets: Dicti
 			var host: Portal3D = portal_at(piece.get_loc(), shape, offsets)
 			if host == null or pd == host.mouth_dir() or pd == -host.mouth_dir():
 				return false
-			if !push_shape(host.get_parent(), pd, false, dest, offsets, queue):
+			if !push_shape(host.get_parent(), shape_dir(host, pd), false, dest, offsets, queue):
 				return false
 			motion = [pd, pd]
 		if motion[0] != d or motion[1] != pd:
@@ -338,7 +338,7 @@ func carry_portal(portal: Portal3D, d: Vector2i, dest: Vector2i, offsets: Dictio
 		queue.push_back([ahead, d, false])
 		if inside != null:
 			# Carried along: the whole shape the block belongs to moves too.
-			if !push_shape(inside.get_parent(), d, false, dest, offsets, queue):
+			if !push_shape(inside.get_parent(), shape_dir(inside, d), false, dest, offsets, queue):
 				return false
 	return true
 
@@ -399,6 +399,12 @@ func piece_turns(piece) -> int:
 		return piece.turns
 	return 0
 
+# The direction piece's shape moves in so that piece itself moves in d. A
+# piece that went through a portal and came out turned still gets pushed the
+# way it's pushed, and its shape follows (turned back).
+func shape_dir(piece, d: Vector2i) -> Vector2i:
+	return turned(d, -piece_turns(piece))
+
 # The block in cell, or null.
 func block_at(cell: Vector2i) -> Block3D:
 	for block in get_tree().get_nodes_in_group("blocks"):
@@ -422,16 +428,23 @@ func pieces(shape) -> Array:
 # (the shape of a portal at cell), portals of other shapes count too: what's
 # inside that portal. Otherwise portals are ignored.
 func occupant_at(cell: Vector2i, host = null) -> Variant:
+	var piece: Variant = occupant_piece_at(cell, host)
+	if piece == null:
+		return null
+	return piece.get_parent()
+
+# Like occupant_at, but the piece itself (block, locked airlock or portal).
+func occupant_piece_at(cell: Vector2i, host = null) -> Variant:
 	for block in get_tree().get_nodes_in_group("blocks"):
 		if block.get_loc() == cell:
-			return block.get_parent()
+			return block
 	for airlock in get_tree().get_nodes_in_group("airlocks"):
 		if airlock.locked and airlock.get_loc() == cell:
-			return airlock.get_parent()
+			return airlock
 	if host != null:
 		for portal in get_tree().get_nodes_in_group("portals"):
 			if portal.get_loc() == cell and portal.get_parent() != host:
-				return portal.get_parent()
+				return portal
 	return null
 
 # The portal at cell, or null, ignoring portals of exclude and of shapes in moving. If a portal is
