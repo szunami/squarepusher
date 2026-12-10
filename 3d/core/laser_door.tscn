@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://3d/core/laser_door.gd" id="1_script"]
+
+[node name="LaserDoor" type="Node3D" groups=["laser_doors"]]
+script = ExtResource("1_script")

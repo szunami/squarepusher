@@ -96,6 +96,7 @@ func _physics_process(delta: float) -> void:
 				block.undo(turn)
 			for portal in get_tree().get_nodes_in_group("portals"):
 				portal.undo(turn)
+			Laser3D.generation += 1
 
 	if dead:
 		pass
@@ -129,6 +130,8 @@ func _physics_process(delta: float) -> void:
 					else:
 						moved.set_loc(moved.get_loc() + plan[moved], turn - 1)
 				set_loc(step[0])
+				# Beams may have moved: laser doors re-check before crushing.
+				Laser3D.generation += 1
 				crush_airlocks(turn - 1)
 
 	for lava in get_tree().get_nodes_in_group("lava"):
@@ -342,11 +345,12 @@ func carry_portal(portal: Portal3D, d: Vector2i, dest: Vector2i, offsets: Dictio
 				return false
 	return true
 
-# Airlocks that this move closed destroy whatever is in their cell: blocks and
-# portals of other shapes, and the player. airlock.locked still holds the state
-# from before the move (airlocks update it in their own _physics_process).
+# Airlocks (and laser doors) that this move closed destroy whatever is in their
+# cell: blocks and portals of other shapes, and the player. airlock.locked still
+# holds the state from before the move (they update it in their own
+# _physics_process).
 func crush_airlocks(key: int) -> void:
-	for airlock in get_tree().get_nodes_in_group("airlocks"):
+	for airlock in get_tree().get_nodes_in_group("airlocks") + get_tree().get_nodes_in_group("laser_doors"):
 		if airlock.locked or !airlock.would_lock():
 			continue
 		var cell: Vector2i = airlock.get_loc()
@@ -420,7 +424,7 @@ func pieces(shape) -> Array:
 			# Destroyed pieces have left their group.
 			if piece.is_in_group("blocks") or piece.is_in_group("portals"):
 				result.push_back(piece)
-		elif piece is Airlock3D and piece.locked:
+		elif (piece is Airlock3D or piece is LaserDoor3D) and piece.locked:
 			result.push_back(piece)
 	return result
 
@@ -433,7 +437,8 @@ func occupant_at(cell: Vector2i, host = null) -> Variant:
 		return null
 	return piece.get_parent()
 
-# Like occupant_at, but the piece itself (block, locked airlock or portal).
+# Like occupant_at, but the piece itself (block, locked airlock, closed laser
+# door or portal).
 func occupant_piece_at(cell: Vector2i, host = null) -> Variant:
 	for block in get_tree().get_nodes_in_group("blocks"):
 		if block.get_loc() == cell:
@@ -441,6 +446,9 @@ func occupant_piece_at(cell: Vector2i, host = null) -> Variant:
 	for airlock in get_tree().get_nodes_in_group("airlocks"):
 		if airlock.locked and airlock.get_loc() == cell:
 			return airlock
+	for door in get_tree().get_nodes_in_group("laser_doors"):
+		if door.locked and door.get_loc() == cell:
+			return door
 	if host != null:
 		for portal in get_tree().get_nodes_in_group("portals"):
 			if portal.get_loc() == cell and portal.get_parent() != host:

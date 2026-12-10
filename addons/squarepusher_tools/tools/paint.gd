@@ -16,6 +16,9 @@ const BLOCK_SCENE := preload("res://3d/core/block.tscn")
 const AIRLOCK_SCENE := preload("res://3d/core/airlock.tscn")
 const GOAL_SCENE := preload("res://3d/core/goal.tscn")
 const PORTAL_SCENE := preload("res://3d/core/portal.tscn")
+const LASER_SCENE := preload("res://3d/core/laser.tscn")
+const RECEIVER_SCENE := preload("res://3d/core/receiver.tscn")
+const LASER_DOOR_SCENE := preload("res://3d/core/laser_door.tscn")
 
 # key, shift held, scene, node name, y rotation in degrees, y position.
 const BRUSHES := [
@@ -26,6 +29,11 @@ const BRUSHES := [
 	{"key": KEY_G, "shift": false, "scene": GOAL_SCENE, "name": "Goal", "rotation": 0.0, "y": -0.5},
 	# Portals pair up by id (left at scene default; set it in the inspector).
 	{"key": KEY_P, "shift": false, "scene": PORTAL_SCENE, "name": "Portal", "rotation": 0.0, "y": -0.45},
+	# Lasers, receivers and laser doors: ids (and laser direction) left at
+	# scene default; set them in the inspector.
+	{"key": KEY_L, "shift": false, "scene": LASER_SCENE, "name": "Laser", "rotation": 0.0, "y": 0.0},
+	{"key": KEY_O, "shift": false, "scene": RECEIVER_SCENE, "name": "Receiver", "rotation": 0.0, "y": 0.0},
+	{"key": KEY_D, "shift": false, "scene": LASER_DOOR_SCENE, "name": "LaserDoor", "rotation": 0.0, "y": 0.0},
 ]
 
 var _shape: Node = null          # Shape being painted into, null when not painting.
@@ -123,7 +131,7 @@ func _add_piece(cell: Vector2i) -> void:
 			blocks_cell = child is Goal3D
 		else:
 			# Portals take up a cell like blocks and airlocks do.
-			blocks_cell = child is Block3D or child is Airlock3D or child is Portal3D
+			blocks_cell = child is Block3D or child is Airlock3D or child is Portal3D or child is LaserDoor3D
 		if blocks_cell and child.loc == local_loc:
 			return
 
