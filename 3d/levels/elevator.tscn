@@ -2,14 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://chf0nsqyry1qj" path="res://3d/core/immovable_shape.tscn" id="1_byjcr"]
 [ext_resource type="PackedScene" uid="uid://dj5p54qvby05g" path="res://3d/core/block.tscn" id="2_mp4q3"]
-[ext_resource type="Script" uid="uid://ct4wx283hcr8u" path="res://3d/core/block.gd" id="3_3qb0q"]
 [ext_resource type="Script" uid="uid://c6d4w61rommby" path="res://3d/core/shape.gd" id="4_d7jdl"]
 [ext_resource type="PackedScene" uid="uid://c1onsyrhndhee" path="res://3d/core/goal.tscn" id="5_l30ty"]
 [ext_resource type="Texture2D" uid="uid://bj61uvseu48ck" path="res://3d/textures/50-free-textures-4+normalmaps/199_norm.JPG" id="6_33hit"]
-[ext_resource type="Script" uid="uid://dm3eqinc38x41" path="res://3d/core/goal.gd" id="7_i2tg8"]
 [ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/core/player.gd" id="8_0tix5"]
-[ext_resource type="PackedScene" path="res://3d/core/starfield.tscn" id="starfield_bg"]
 [ext_resource type="PackedScene" uid="uid://bjnkju7pgghx2" path="res://3d/core/shape.tscn" id="10_hl0yg"]
+[ext_resource type="PackedScene" path="res://3d/core/starfield.tscn" id="starfield_bg"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_rq0cl"]
 
@@ -384,18 +382,16 @@ stencil_outline_thickness = 0.13
 
 [node name="ImmovableShape" parent="." unique_id=693179613 instance=ExtResource("1_byjcr")]
 
-[node name="Box" type="MeshInstance3D" parent="ImmovableShape" unique_id=854321575 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box" parent="ImmovableShape" unique_id=854321575 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_eluib")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(4, -9)
 
-[node name="Box2" type="MeshInstance3D" parent="ImmovableShape" unique_id=506043238 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box2" parent="ImmovableShape" unique_id=506043238 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -3)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_m1glf")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(4, -8)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1331164766]
@@ -406,326 +402,280 @@ script = ExtResource("4_d7jdl")
 loc = Vector2i(0, 2)
 id = 5
 
-[node name="Box" type="MeshInstance3D" parent="Shape3" unique_id=298513717 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box" parent="Shape3" unique_id=298513717 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_hgkfn")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(0, -3)
 
-[node name="Box2" type="MeshInstance3D" parent="Shape3" unique_id=1094268048 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box2" parent="Shape3" unique_id=1094268048 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_h6hud")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(1, -3)
 
-[node name="Box3" type="MeshInstance3D" parent="Shape3" unique_id=385617329 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box3" parent="Shape3" unique_id=385617329 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_m4svp")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(2, -3)
 
-[node name="Box4" type="MeshInstance3D" parent="Shape3" unique_id=212680438 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box4" parent="Shape3" unique_id=212680438 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_53kic")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, -3)
 
-[node name="Box5" type="MeshInstance3D" parent="Shape3" unique_id=1291641808 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box5" parent="Shape3" unique_id=1291641808 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_pntf6")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(0, -1)
 
-[node name="Box6" type="MeshInstance3D" parent="Shape3" unique_id=698865861 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box6" parent="Shape3" unique_id=698865861 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_kl5ty")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(1, -1)
 
-[node name="Box7" type="MeshInstance3D" parent="Shape3" unique_id=1057944392 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box7" parent="Shape3" unique_id=1057944392 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_6gbmu")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(2, -1)
 
-[node name="Box8" type="MeshInstance3D" parent="Shape3" unique_id=488100317 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box8" parent="Shape3" unique_id=488100317 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_bxopk")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, -1)
 
-[node name="Box10" type="MeshInstance3D" parent="Shape3" unique_id=918903231 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box10" parent="Shape3" unique_id=918903231 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_a3e1g")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -1)
 
-[node name="Box12" type="MeshInstance3D" parent="Shape3" unique_id=714881609 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box12" parent="Shape3" unique_id=714881609 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_u26hx")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -3)
 
-[node name="Box13" type="MeshInstance3D" parent="Shape3" unique_id=1269301215 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box13" parent="Shape3" unique_id=1269301215 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_nf0eo")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -4)
 
-[node name="Box14" type="MeshInstance3D" parent="Shape3" unique_id=1766903567 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box14" parent="Shape3" unique_id=1766903567 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -3)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_4uk5v")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -5)
 
-[node name="Box15" type="MeshInstance3D" parent="Shape3" unique_id=1384047933 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box15" parent="Shape3" unique_id=1384047933 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_sfq5o")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, -4)
 
-[node name="Box16" type="MeshInstance3D" parent="Shape3" unique_id=1287234185 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box16" parent="Shape3" unique_id=1287234185 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_r11wl")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, -5)
 
-[node name="Box17" type="MeshInstance3D" parent="Shape3" unique_id=1585072392 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box17" parent="Shape3" unique_id=1585072392 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -4)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_xnq41")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, -6)
 
-[node name="Box21" type="MeshInstance3D" parent="Shape3" unique_id=931247377 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box21" parent="Shape3" unique_id=931247377 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -4)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_amul3")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -6)
 
-[node name="Box22" type="MeshInstance3D" parent="Shape3" unique_id=48934342 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box22" parent="Shape3" unique_id=48934342 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_uijpn")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(0, -4)
 
-[node name="Box23" type="MeshInstance3D" parent="Shape3" unique_id=1246330235 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box23" parent="Shape3" unique_id=1246330235 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_a3hn4")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-1, -4)
 
-[node name="Box24" type="MeshInstance3D" parent="Shape3" unique_id=1684118606 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box24" parent="Shape3" unique_id=1684118606 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_t17vb")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-2, -4)
 
-[node name="Box25" type="MeshInstance3D" parent="Shape3" unique_id=1114763004 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box25" parent="Shape3" unique_id=1114763004 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_0g422")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-3, -4)
 
-[node name="Box26" type="MeshInstance3D" parent="Shape3" unique_id=120521623 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box26" parent="Shape3" unique_id=120521623 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_qwg6q")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-4, -4)
 
-[node name="Box27" type="MeshInstance3D" parent="Shape3" unique_id=2094685623 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box27" parent="Shape3" unique_id=2094685623 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_c84ch")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-4, -3)
 
-[node name="Box28" type="MeshInstance3D" parent="Shape3" unique_id=645002209 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box28" parent="Shape3" unique_id=645002209 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 0)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_u4eot")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-4, -2)
 
-[node name="Box29" type="MeshInstance3D" parent="Shape3" unique_id=1734581612 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box29" parent="Shape3" unique_id=1734581612 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_8cyqq")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-4, -1)
 
-[node name="Box30" type="MeshInstance3D" parent="Shape3" unique_id=2115709009 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box30" parent="Shape3" unique_id=2115709009 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_gf2k8")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-4, 0)
 
-[node name="Box31" type="MeshInstance3D" parent="Shape3" unique_id=452485928 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box31" parent="Shape3" unique_id=452485928 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_jvuul")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-3, 0)
 
-[node name="Box32" type="MeshInstance3D" parent="Shape3" unique_id=466405270 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box32" parent="Shape3" unique_id=466405270 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_n7geh")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-2, 0)
 
-[node name="Box33" type="MeshInstance3D" parent="Shape3" unique_id=666078869 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box33" parent="Shape3" unique_id=666078869 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_cg4go")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-1, 0)
 
-[node name="Box34" type="MeshInstance3D" parent="Shape3" unique_id=2036255071 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box34" parent="Shape3" unique_id=2036255071 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_cqwee")
-script = ExtResource("3_3qb0q")
 
-[node name="Box18" type="MeshInstance3D" parent="Shape3" unique_id=584445416 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box18" parent="Shape3" unique_id=584445416 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -5)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_jf6gm")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, -7)
 
-[node name="Box19" type="MeshInstance3D" parent="Shape3" unique_id=790101180 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box19" parent="Shape3" unique_id=790101180 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -6)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_2qn3a")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, -8)
 
-[node name="Box20" type="MeshInstance3D" parent="Shape3" unique_id=322016770 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box20" parent="Shape3" unique_id=322016770 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -7)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_5jsaa")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, -9)
 
-[node name="Box36" type="MeshInstance3D" parent="Shape3" unique_id=669419970 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box36" parent="Shape3" unique_id=669419970 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_0tniu")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -7)
 
-[node name="Box37" type="MeshInstance3D" parent="Shape3" unique_id=1084353828 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box37" parent="Shape3" unique_id=1084353828 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -6)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_4u6gh")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -8)
 
-[node name="Box38" type="MeshInstance3D" parent="Shape3" unique_id=1742078813 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box38" parent="Shape3" unique_id=1742078813 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -7)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_5dg41")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -9)
 
-[node name="Box40" type="MeshInstance3D" parent="Shape3" unique_id=2130285916 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box40" parent="Shape3" unique_id=2130285916 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -8)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_7q17a")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, -10)
 
-[node name="Box41" type="MeshInstance3D" parent="Shape3" unique_id=43153112 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box41" parent="Shape3" unique_id=43153112 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -8)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_1mixq")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(4, -10)
 
-[node name="Box42" type="MeshInstance3D" parent="Shape3" unique_id=1462903322 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box42" parent="Shape3" unique_id=1462903322 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -8)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_lg73w")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -10)
 
-[node name="Goal" type="MeshInstance3D" parent="Shape3" unique_id=1695223330 groups=["goals"] instance=ExtResource("5_l30ty")]
+[node name="Goal" parent="Shape3" unique_id=1695223330 instance=ExtResource("5_l30ty")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.5, -7)
 mesh = SubResource("PlaneMesh_e033y")
 surface_material_override/0 = SubResource("StandardMaterial3D_ya0ys")
-script = ExtResource("7_i2tg8")
 loc = Vector2i(4, -9)
 id = 6
 
-[node name="Box11" type="MeshInstance3D" parent="Shape3" unique_id=225056919 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box11" parent="Shape3" unique_id=225056919 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_x1vq0")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, -2)
 
-[node name="Box9" type="MeshInstance3D" parent="Shape3" unique_id=1713019259 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box9" parent="Shape3" unique_id=1713019259 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_uw5y1")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, 1)
 
-[node name="Box35" type="MeshInstance3D" parent="Shape3" unique_id=1190715866 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box35" parent="Shape3" unique_id=1190715866 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 3)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_lkdad")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(4, 1)
 
-[node name="Box39" type="MeshInstance3D" parent="Shape3" unique_id=551986293 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box39" parent="Shape3" unique_id=551986293 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 3)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_vlxht")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, 1)
 
-[node name="Box43" type="MeshInstance3D" parent="Shape3" unique_id=496847532 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box43" parent="Shape3" unique_id=496847532 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_st7xp")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(5, 0)
 
-[node name="Box44" type="MeshInstance3D" parent="Shape3" unique_id=1977957023 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box44" parent="Shape3" unique_id=1977957023 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 2)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_ycwui")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(3, 0)
 
-[node name="Goal2" type="MeshInstance3D" parent="Shape3" unique_id=1866952748 groups=["goals"] instance=ExtResource("5_l30ty")]
+[node name="Goal2" parent="Shape3" unique_id=1866952748 instance=ExtResource("5_l30ty")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.5, 2)
 mesh = SubResource("PlaneMesh_e033y")
 surface_material_override/0 = SubResource("StandardMaterial3D_0s0cx")
-script = ExtResource("7_i2tg8")
 loc = Vector2i(4, 0)
 id = 3
 
@@ -734,11 +684,10 @@ script = ExtResource("4_d7jdl")
 loc = Vector2i(5, 2)
 id = 6
 
-[node name="Box" type="MeshInstance3D" parent="Shape4" unique_id=1626918999 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box" parent="Shape4" unique_id=1626918999 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_4ko73")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-7, -2)
 
 [node name="Shape5" type="Node3D" parent="." unique_id=1694267318 groups=["shapes"]]
@@ -746,11 +695,10 @@ script = ExtResource("4_d7jdl")
 loc = Vector2i(9, 2)
 id = 3
 
-[node name="Box" type="MeshInstance3D" parent="Shape5" unique_id=872456478 groups=["blocks"] instance=ExtResource("2_mp4q3")]
+[node name="Box" parent="Shape5" unique_id=872456478 instance=ExtResource("2_mp4q3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 1)
 mesh = SubResource("BoxMesh_rq0cl")
 surface_material_override/0 = SubResource("StandardMaterial3D_jho2b")
-script = ExtResource("3_3qb0q")
 loc = Vector2i(-11, -1)
 
 [node name="Player" type="MeshInstance3D" parent="." unique_id=1357561091]

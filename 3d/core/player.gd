@@ -18,6 +18,9 @@ var camera: Camera3D
 
 # Portal the player is in and pushing sideways during plan_move, or null.
 var _riding: Portal3D = null
+# New quarter turns for pieces that go through a portal this move (piece ->
+# turns), filled in by plan_move. See Block3D.turns.
+var _turns: Dictionary = {}
 var camera_offset := Vector3.ZERO
 
 # Things an airlock closed on, by the turn key their move was saved under
@@ -122,7 +125,7 @@ func _physics_process(delta: float) -> void:
 				for moved in plan:
 					if moved is Block3D or moved is Portal3D:
 						# A piece of a shape going through a portal on its own.
-						moved.move_loc(moved.loc + plan[moved], turn - 1)
+						moved.move_loc(moved.loc + plan[moved], turn - 1, _turns.get(moved, moved.turns))
 					else:
 						moved.set_loc(moved.get_loc() + plan[moved], turn - 1)
 				set_loc(step[0])
@@ -199,6 +202,7 @@ func plan_move(dest: Vector2i, dir: Vector2i, through_portal: bool = false, ridi
 	var queue = [[dest, dir, true, through_portal]]
 	var offsets = {}
 	_riding = riding
+	_turns = {}
 	if riding != null:
 		if !push_shape(riding.get_parent(), dir, true, dest, offsets, queue):
 			return null
@@ -244,38 +248,47 @@ func push_shape(shape, d: Vector2i, direct: bool, dest: Vector2i, offsets: Dicti
 		return false
 	offsets[shape] = d
 	for piece in pieces(shape):
+		# A piece that went through a portal on its own may face another way
+		# than its shape: it moves by d turned to match, so the shape keeps
+		# moving as one piece through the portal.
+		var pd: Vector2i = turned(d, piece_turns(piece))
 		if piece is Portal3D:
 			# A portal can itself be inside another portal pair.
-			var through: Variant = piece_motion(piece.get_loc(), d, shape, offsets)
+			var through: Variant = piece_motion(piece.get_loc(), pd, shape, offsets)
 			if through == null:
 				return false
-			if through[0] == d:
-				if !carry_portal(piece, d, dest, offsets, queue):
+			if through[0] == pd:
+				if pd != d:
+					offsets[piece] = pd - d
+				if !carry_portal(piece, pd, dest, offsets, queue):
 					return false
 			else:
 				offsets[piece] = through[0] - d
+				_turns[piece] = (piece.turns + turns_between(pd, through[1])) % 4
 				var exit_cell: Vector2i = piece.get_loc() + through[0]
 				if exit_cell == dest:
 					return false
 				queue.push_back([exit_cell, through[1], false, true])
 			continue
-		var motion: Variant = piece_motion(piece.get_loc(), d, shape, offsets)
+		var motion: Variant = piece_motion(piece.get_loc(), pd, shape, offsets)
 		if motion == null:
 			# Pushed sideways in a portal cell: it pushes the portal along.
 			var host: Portal3D = portal_at(piece.get_loc(), shape, offsets)
-			if host == null or d == host.mouth_dir() or d == -host.mouth_dir():
+			if host == null or pd == host.mouth_dir() or pd == -host.mouth_dir():
 				return false
-			if !push_shape(host.get_parent(), d, false, dest, offsets, queue):
+			if !push_shape(host.get_parent(), pd, false, dest, offsets, queue):
 				return false
-			motion = [d, d]
-		if motion[0] != d:
+			motion = [pd, pd]
+		if motion[0] != d or motion[1] != pd:
 			if !(piece is Block3D):
 				return false
 			offsets[piece] = motion[0] - d
+			if motion[1] != pd:
+				_turns[piece] = (piece.turns + turns_between(pd, motion[1])) % 4
 		var target: Vector2i = piece.get_loc() + motion[0]
 		if target == dest:
 			return false  # Would land where the player is stepping.
-		queue.push_back([target, motion[1], false, motion[0] != d])
+		queue.push_back([target, motion[1], false, motion[0] != pd])
 	return true
 
 # A portal moving by d with its shape. Seen from the portal, everything else
@@ -315,6 +328,7 @@ func carry_portal(portal: Portal3D, d: Vector2i, dest: Vector2i, offsets: Dictio
 			if partner_cell == dest:
 				return false
 			offsets[inside] = partner_cell - inside.get_loc()
+			_turns[inside] = (inside.turns + turns_between(-n, partner.mouth_dir())) % 4
 			queue.push_back([partner_cell, partner.mouth_dir(), false, true])
 		if !swallow:
 			queue.push_back([ahead, d, false])
@@ -369,6 +383,21 @@ func restore_destroyed(key: int) -> void:
 		node.visible = true
 		node.add_to_group(entry[1])
 	destroyed.erase(key)
+
+# v turned clockwise by k quarter turns (Up -> Right -> Down -> Left).
+func turned(v: Vector2i, k: int) -> Vector2i:
+	for i in posmod(k, 4):
+		v = Vector2i(-v.y, v.x)
+	return v
+
+# Quarter turns that take direction a to direction b (both unit directions).
+func turns_between(a: Vector2i, b: Vector2i) -> int:
+	return posmod(Portal3D.MOUTH_DIRS.find(b) - Portal3D.MOUTH_DIRS.find(a), 4)
+
+func piece_turns(piece) -> int:
+	if piece is Block3D or piece is Portal3D:
+		return piece.turns
+	return 0
 
 # The block in cell, or null.
 func block_at(cell: Vector2i) -> Block3D:

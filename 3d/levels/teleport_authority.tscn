@@ -802,26 +802,26 @@ id = 6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, -0.45, -2)
 surface_material_override/0 = SubResource("StandardMaterial3D_e4th4")
 loc = Vector2i(-7, -4)
-id = 1
+pair_id = null
 
 [node name="Portal2" parent="Shape4" unique_id=1073797886 instance=ExtResource("3_tghw3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, -0.45, -2)
 surface_material_override/0 = SubResource("StandardMaterial3D_mbbdt")
 loc = Vector2i(-4, -4)
-id = 1
+pair_id = null
 mouth = 3
 
 [node name="Portal3" parent="Shape4" unique_id=1551760110 instance=ExtResource("3_tghw3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -0.45, -2)
 surface_material_override/0 = SubResource("StandardMaterial3D_e2vcv")
 loc = Vector2i(-23, -4)
-id = 3
+pair_id = null
 
 [node name="Portal4" parent="Shape4" unique_id=294322372 instance=ExtResource("3_tghw3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, -0.45, -2)
 surface_material_override/0 = SubResource("StandardMaterial3D_q7tvi")
 loc = Vector2i(-20, -4)
-id = 3
+pair_id = null
 mouth = 3
 
 [node name="Box" parent="Shape4" unique_id=854321575 instance=ExtResource("4_t3neq")]

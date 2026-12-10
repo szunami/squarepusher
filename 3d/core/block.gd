@@ -32,14 +32,27 @@ func set_loc(new_loc: Vector2i):
 # the rest of its shape), for undo.
 var locs: Dictionary = {}
 
-func move_loc(new_loc: Vector2i, turn: int):
+# Quarter turns (clockwise) from its shape's direction to its own. Going
+# through a portal on its own can turn it (two portals with the same mouth
+# turn it around): when its shape then moves by d, it moves by d turned this
+# much, so the shape keeps moving as one piece through the portal. See
+# player.gd push_shape.
+var turns := 0
+var turns_log: Dictionary = {}
+
+func move_loc(new_loc: Vector2i, turn: int, new_turns: int = turns):
 	locs[turn] = loc
+	turns_log[turn] = turns
 	loc = new_loc
+	turns = new_turns
 
 func undo(turn: int):
 	if locs.has(turn):
 		loc = locs[turn]
 		locs.erase(turn)
+	if turns_log.has(turn):
+		turns = turns_log[turn]
+		turns_log.erase(turn)
 
 func expand(v: Vector2i, y: float) -> Vector3:
 	return Vector3(v.x, y, v.y)

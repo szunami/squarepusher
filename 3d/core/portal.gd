@@ -3,14 +3,16 @@
 extends MeshInstance3D
 class_name Portal3D
 
-# Portals come in pairs: portals with the same id are linked.
+# Portals come in pairs: portals with the same pair_id are linked.
 # A portal is a cell with walls on its back and sides (from outside they act
 # like blocks of its shape; in an Immovable they're walls) and an open mouth.
 # The portal surface (the ring) is on the back wall: something in the cell
 # pushed against the back goes through into the partner's cell, moving out
 # of the partner's mouth. Each portal cell can hold one thing. See player.gd.
 # Something partway through a portal's back is drawn on both sides: see _update_ghost.
-# The id is a pairing colour, like an airlock's id, separate from shape ids.
+# Two ids: pair_id picks the partner and colours the ring. The movement id
+# (move_id()) is the id of the shape the portal sits in: it moves with that
+# shape's blocks, and its walls take that shape's colour.
 
 @export var move_by_amount = Vector2i.ZERO:
 	set(value):
@@ -18,7 +20,26 @@ class_name Portal3D
 
 @export var loc = Vector2i.ZERO
 
-@export var id = 0
+@export var pair_id = 0
+
+# Scenes saved before pair_id existed store the pairing as `id`.
+func _set(property: StringName, value) -> bool:
+	if property == &"id":
+		pair_id = value
+		return true
+	return false
+
+func _get(property: StringName):
+	if property == &"id":
+		return pair_id
+	return null
+
+# The id of the blocks this portal moves with: its shape's id.
+func move_id() -> int:
+	var parent = get_parent()
+	if parent is ShapeThreeD or parent is Immovable:
+		return parent.id
+	return pair_id
 
 # Which side the mouth opens toward (in grid terms: Up is -z, Right is +x).
 @export_enum("Up", "Right", "Down", "Left") var mouth: int = 1
@@ -124,10 +145,10 @@ func _physics_process(delta: float) -> void:
 		own.albedo_color = Color(0, 0, 0, 0)
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	if _ring_material != null:
-		_ring_material.albedo_color = Events.colors[id]
+		_ring_material.albedo_color = Events.colors[pair_id]
 
 	if !_walls.is_empty():
-		_wall_material.albedo_color = Events.colors[id]
+		_wall_material.albedo_color = Events.colors[move_id()]
 		if _walls_for != mouth:
 			_layout_walls()
 
@@ -220,20 +241,33 @@ func set_loc(new_loc: Vector2i):
 # without the rest of its shape), for undo.
 var locs: Dictionary = {}
 
-func move_loc(new_loc: Vector2i, turn: int):
+# Quarter turns (clockwise) from its shape's direction to its own. Going
+# through a portal on its own can turn it (two portals with the same mouth
+# turn it around): when its shape then moves by d, it moves by d turned this
+# much, so the shape keeps moving as one piece through the portal. See
+# player.gd push_shape.
+var turns := 0
+var turns_log: Dictionary = {}
+
+func move_loc(new_loc: Vector2i, turn: int, new_turns: int = turns):
 	locs[turn] = loc
+	turns_log[turn] = turns
 	loc = new_loc
+	turns = new_turns
 
 func undo(turn: int):
 	if locs.has(turn):
 		loc = locs[turn]
 		locs.erase(turn)
+	if turns_log.has(turn):
+		turns = turns_log[turn]
+		turns_log.erase(turn)
 
-# The other portals sharing this portal's id.
+# The other portals sharing this portal's pair_id.
 func partners() -> Array:
 	var result = []
 	for portal in get_tree().get_nodes_in_group("portals"):
-		if portal != self and portal.id == id:
+		if portal != self and portal.pair_id == pair_id:
 			result.push_back(portal)
 	return result
 
