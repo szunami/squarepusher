@@ -6,8 +6,9 @@ extends "res://addons/squarepusher_tools/editor_tool.gd"
 # grid cell under the mouse (y=0 plane). Hold the key and move the mouse to
 # paint every cell you pass over; releasing it ends the stroke. Each stroke is
 # one undo step. Cells that already hold a block or airlock are skipped for
-# block/airlock/portal brushes; the goal brush only skips cells that hold a
-# goal (goals sit on the floor, under where a block ends up).
+# block/airlock/portal brushes; the goal and floor brushes only skip cells
+# that hold a goal or floor tile respectively (both sit on the floor, under
+# where a block ends up).
 # When a stroke ends, the pieces it added are selected.
 #
 # To add a brush, add an entry to BRUSHES.
@@ -19,6 +20,7 @@ const PORTAL_SCENE := preload("res://3d/core/portal.tscn")
 const LASER_SCENE := preload("res://3d/core/laser.tscn")
 const RECEIVER_SCENE := preload("res://3d/core/receiver.tscn")
 const LASER_DOOR_SCENE := preload("res://3d/core/laser_door.tscn")
+const FLOOR_SCENE := preload("res://3d/core/floor.tscn")
 
 # key, shift held, scene, node name, y rotation in degrees, y position.
 const BRUSHES := [
@@ -27,6 +29,9 @@ const BRUSHES := [
 	{"key": KEY_A, "shift": true, "scene": AIRLOCK_SCENE, "name": "Airlock", "rotation": 90.0, "y": 0.0},
 	# Goals sit on the floor, like the hand-placed ones in existing levels.
 	{"key": KEY_G, "shift": false, "scene": GOAL_SCENE, "name": "Goal", "rotation": 0.0, "y": -0.5},
+	# Floor tiles take the shape's colour. Just under goals so a goal painted
+	# on a floor tile doesn't z-fight with it.
+	{"key": KEY_F, "shift": false, "scene": FLOOR_SCENE, "name": "Floor", "rotation": 0.0, "y": -0.51},
 	# Portals pair up by id (left at scene default; set it in the inspector).
 	{"key": KEY_P, "shift": false, "scene": PORTAL_SCENE, "name": "Portal", "rotation": 0.0, "y": -0.45},
 	# Lasers, receivers and laser doors: ids (and laser direction) left at
@@ -125,10 +130,13 @@ func _add_piece(cell: Vector2i) -> void:
 	# A piece's loc is relative to its shape's loc.
 	var local_loc: Vector2i = cell - _shape.loc
 	var is_goal: bool = _brush.scene == GOAL_SCENE
+	var is_floor: bool = _brush.scene == FLOOR_SCENE
 	for child in _shape.get_children():
 		var blocks_cell: bool
 		if is_goal:
 			blocks_cell = child is Goal3D
+		elif is_floor:
+			blocks_cell = child is Floor3D
 		else:
 			# Portals take up a cell like blocks and airlocks do.
 			blocks_cell = child is Block3D or child is Airlock3D or child is Portal3D or child is LaserDoor3D
@@ -142,7 +150,7 @@ func _add_piece(cell: Vector2i) -> void:
 	piece.rotation.y = deg_to_rad(_brush.rotation)
 	_shape.add_child(piece, true)
 	piece.owner = EditorInterface.get_edited_scene_root()
-	if piece is Block3D:
+	if piece is Block3D or piece is Floor3D:
 		piece.set_id(_shape.id)
 	_added.append(piece)
 
@@ -167,7 +175,7 @@ func _finish_stroke() -> void:
 	for piece in pieces:
 		ur.add_do_method(shape, "add_child", piece, true)
 		ur.add_do_method(piece, "set_owner", root)
-		if piece is Block3D:
+		if piece is Block3D or piece is Floor3D:
 			ur.add_do_method(piece, "set_id", shape.id)
 		ur.add_do_reference(piece)
 		ur.add_undo_method(shape, "remove_child", piece)
