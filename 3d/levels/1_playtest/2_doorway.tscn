@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://c1onsyrhndhee" path="res://3d/core/goal.tscn" id="5_d7lju"]
 [ext_resource type="Script" uid="uid://by25h6n1x8v23" path="res://3d/core/player.gd" id="6_73swv"]
 [ext_resource type="PackedScene" path="res://3d/core/starfield.tscn" id="7_3f6i4"]
+[ext_resource type="PackedScene" path="res://3d/core/planet.tscn" id="planet_bg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_iysmm"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -1149,8 +1150,12 @@ metadata/_edit_lock_ = true
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Player" unique_id=184221170]
 transform = Transform3D(0.70710677, -0.5, 0.50000006, 0, 0.7071068, 0.70710677, -0.7071068, -0.49999997, 0.5, 0.00885582, 8.38346, -0.36695004)
 light_energy = 0.25
+light_cull_mask = 4294967293
 shadow_enabled = true
 metadata/_edit_lock_ = true
 
 [node name="Starfield" parent="." unique_id=1168166578 instance=ExtResource("7_3f6i4")]
+metadata/_edit_lock_ = true
+
+[node name="PlanetBackdrop" parent="." unique_id=1555536276 instance=ExtResource("planet_bg")]
 metadata/_edit_lock_ = true

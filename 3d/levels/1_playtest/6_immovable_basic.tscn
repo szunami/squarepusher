@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://3d/core/starfield.tscn" id="7_1fhoy"]
 [ext_resource type="Script" uid="uid://b6evqs2vrlw5d" path="res://3d/core/floor.gd" id="7_uwf3t"]
 [ext_resource type="PackedScene" uid="uid://bjnkju7pgghx2" path="res://3d/core/shape.tscn" id="8_oqlmo"]
+[ext_resource type="PackedScene" path="res://3d/core/planet.tscn" id="planet_bg"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_rq0cl"]
 
@@ -922,7 +923,11 @@ metadata/_edit_lock_ = true
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=16728999]
 transform = Transform3D(-0.68669564, -0.23853345, -0.68669564, -0.70710677, -4.537965e-08, 0.70710677, -0.16866864, 0.9711344, -0.1686686, 0, 8, 0)
 light_energy = 0.5
+light_cull_mask = 4294967293
 shadow_enabled = true
 
 [node name="Shape" parent="." unique_id=280553205 instance=ExtResource("8_oqlmo")]
 loc = Vector2i(-4, 3)
+
+[node name="PlanetBackdrop" parent="." unique_id=1054071681 instance=ExtResource("planet_bg")]
+metadata/_edit_lock_ = true

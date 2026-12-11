@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="squarepusher"
-run/main_scene="uid://ddsw4abgqjuop"
+run/main_scene="uid://cdmciufmq03gf"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Events="*uid://c4obpi3mw8m1s"
+LevelNav="*res://3d/start/level_nav.gd"
 
 [display]
 

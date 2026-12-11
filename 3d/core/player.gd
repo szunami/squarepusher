@@ -33,6 +33,10 @@ var destroyed: Dictionary = {}
 # do anything.
 var dead := false
 var _mesh = null
+# Set once every goal is filled: input stops, and after WIN_RETURN_DELAY
+# seconds the game goes back to the level select screen.
+const WIN_RETURN_DELAY := 1.0
+var _won := false
 
 func _ready() -> void:
 	locs[0] = loc
@@ -75,6 +79,9 @@ func _physics_process(delta: float) -> void:
 		global_position = global_position.move_toward(target, 0.25)
 
 	if Engine.is_editor_hint(): 
+		return
+
+	if _won:
 		return
 
 	var move = Vector2i.ZERO
@@ -150,8 +157,16 @@ func _physics_process(delta: float) -> void:
 		if !any_in_place:
 			all_done = false
 	
-	# if all_done:
-	# 	print("done")
+	if all_done and not _won and not get_tree().get_nodes_in_group("goals").is_empty():
+		_won = true
+		LevelProgress.get_progress().mark_beaten(get_tree().current_scene.scene_file_path)
+		# Pause on the solved board for a second, then go back to level select.
+		get_tree().create_timer(WIN_RETURN_DELAY).timeout.connect(_return_to_level_select)
+
+
+func _return_to_level_select() -> void:
+	if is_inside_tree():
+		get_tree().change_scene_to_file(LevelNav.START_SCENE)
 
 # A portal is a cell walled on its back and sides, with the portal surface on
 # its back wall; its mouth side (Portal3D.mouth_dir(), pointing out of the
