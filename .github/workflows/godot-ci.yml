@@ -28,6 +28,9 @@ jobs:
           mkdir -v -p build/web
           EXPORT_DIR="$(readlink -f build)"
           cd $PROJECT_PATH
+          # A fresh checkout has no .godot/imported cache, so import first;
+          # otherwise the export can't find textures and imported models.
+          godot --headless --verbose --import
           godot --headless --verbose --export-release "Web" "$EXPORT_DIR/web/index.html"
       - name: Setup Environment (PR)  
         if: ${{ github.event_name == 'pull_request' }}  

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://di6dnjik0wb7u"]
 
-[ext_resource type="PackedScene" uid="uid://wots5u1f7w43" path="res://models/doors.blend" id="1_5uvpb"]
+[ext_resource type="PackedScene" uid="uid://25uivr0cv326" path="res://models/doors.glb" id="1_5uvpb"]
 
 [node name="doors" unique_id=1784105869 instance=ExtResource("1_5uvpb")]
 
