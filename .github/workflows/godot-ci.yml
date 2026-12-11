@@ -6,7 +6,7 @@ on:
 
 env:
   GODOT_VERSION: 4.7.2
-  EXPORT_NAME: fish-food
+  EXPORT_NAME: squarepusher
   PROJECT_PATH: .
 
 
@@ -43,7 +43,7 @@ jobs:
         uses: robpc/itchio-upload-action@v1
         with:
           path: build/web
-          project: szunami/fish-food
+          project: szunami/squarepusher
           channel: html5
           version: ${{ env.LAST_COMMIT_SHA }}
           api-key: ${{ secrets.ITCHIO_API_KEY }}
