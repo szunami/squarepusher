@@ -3024,7 +3024,6 @@ transform = Transform3D(-0.011957015, -0.17312361, -0.9848276, -0.98560023, -0.1
 layers = 2
 light_energy = 0.5
 light_cull_mask = 2
-shadow_enabled = true
 
 [node name="Planet" type="MeshInstance3D" parent="." unique_id=807340324]
 transform = Transform3D(0.61347026, 0.7405825, 0.27421194, -0.7897181, 0.57530046, 0.21301377, -4.1002868e-09, -0.3472276, 0.937781, -10.174908, -22.800964, -14.570211)

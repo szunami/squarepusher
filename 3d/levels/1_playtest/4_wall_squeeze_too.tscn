@@ -650,7 +650,6 @@ transform = Transform3D(-0.011957015, -0.17312361, -0.9848276, -0.98560023, -0.1
 layers = 2
 light_energy = 0.5
 light_cull_mask = 2
-shadow_enabled = true
 
 [node name="Shape3" type="Node3D" parent="." unique_id=1754729606 groups=["shapes"]]
 script = ExtResource("1_symk3")

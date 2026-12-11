@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Events="*uid://c4obpi3mw8m1s"
 LevelNav="*res://3d/start/level_nav.gd"
+ShaderWarmup="*res://3d/start/shader_warmup.gd"
 
 [display]
 
